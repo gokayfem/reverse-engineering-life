@@ -181,6 +181,14 @@ class Handler(http.BaseHTTPRequestHandler):
         if path == "life/series.js":
             return self.send(series(), "text/javascript; charset=utf-8")
         if path in ("life/source.zip", "life/feature-source.zip", "life/covers.zip"):
+            if path != "life/covers.zip" and not (ROOT / ".git").exists():
+                self.send_response(302)
+                self.send_header(
+                    "Location",
+                    "https://github.com/gokayfem/reverse-engineering-life/archive/refs/heads/main.zip",
+                )
+                self.end_headers()
+                return
             return self.send(package(path[5:]), "application/zip")
         if path in programs:
             return self.send((ROOT / path).read_bytes(), "text/plain; charset=utf-8")

@@ -204,5 +204,5 @@ if __name__=='__main__':
  np.tanh(total*1.51,out=total)
  total*=.928
  print('peak',np.max(abs(total)),'rms',np.mean(total**2)**.5)
- with wave.open('score.wav','wb') as out:
+ with wave.open('conservation.wav','wb') as out:
   out.setparams((2,2,S,0,'NONE','not compressed'));out.writeframes((total*32767).astype('<i2').tobytes())

@@ -1,4 +1,4 @@
-import json, subprocess as sp, zipfile, sys
+import json, subprocess as sp, re
 from pathlib import Path
 from order import *
 
@@ -57,6 +57,34 @@ pts = sorted(
 assert pts == [1000 * i for i in range(14400)], [
     (j, p) for j, p in enumerate(pts) if j * 1000 != p
 ][:5]
+# At 24 fps the title card must occupy exactly frames 0 through 11.
+report = sp.check_output(
+    [
+        "ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-i",
+        str(url),
+        "-i",
+        "cover/opening.png",
+        "-filter_complex",
+        "[0:v]trim=end_frame=13,format=yuv420p[v];"
+        "[1:v]scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p[r];"
+        "[v][r]ssim=stats_file=-",
+        "-frames:v",
+        "13",
+        "-f",
+        "null",
+        "-",
+    ],
+    text=True,
+)
+similarity = [float(x) for x in re.findall(r"All:([0-9.]+)", report)]
+assert len(similarity) == 13 and min(similarity[:12]) > 0.93 and similarity[12] < 0.8, (
+    similarity
+)
+print("Verified the 0.500 s opening cover.")
 r = json.load(open("reel.json"))
 assert len(r) == 246 and {v["key"] for v in r} == set(db) | {
     "shot/%02d" % j for j in range(1, 8)

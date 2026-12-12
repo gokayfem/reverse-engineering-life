@@ -15,8 +15,8 @@ for d in ["cut", "plates", "parts", "release/life"]:
     Path(d).mkdir(parents=True, exist_ok=True)
 run("sh", "compile.sh")
 run("./movie", "640")
-if not Path("score.wav").exists():
-    run("python3", "score.py")
+if not Path("ascension.wav").exists():
+    run("python3", "ascension.py")
 if not all(Path("plates/shot-%02d.json" % i).is_file() for i in range(1, 8)):
     run("node", "produce.cjs", "1", "2", "3", "4", "5", "6", "7")
     run("python3", "extract.py")

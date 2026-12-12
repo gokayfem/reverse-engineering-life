@@ -19,6 +19,9 @@ cuts = json.loads(Path("reel.json").read_text())
 assert len(cuts) == 246 and cuts[0]["start"] == 0 and cuts[-1]["end"] == 14400
 assert len(titles) == 10 and len(db) == 237
 assert {c["key"] for c in cuts} == set(db) | {f"shot/{n:02d}" for n in range(1, 8)}
+assert Path("cover/opening.png").read_bytes()[16:24] == (1920).to_bytes(4, "big") + (
+    1080
+).to_bytes(4, "big")
 assert Path("name.raw").stat().st_size == 1920 * 1080
 lines = Path("reel.txt").read_text().splitlines()
 with open("Cues.csv", newline="") as stream:

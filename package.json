@@ -5,6 +5,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "cover": "cd cover && node master.cjs && bash export.sh",
+    "score": "python3 ascension.py",
     "render": "python3 render.py",
     "short": "python3 short/render.py",
     "studio": "python3 film/build.py",
