@@ -23,7 +23,7 @@ cover_lock = threading.Lock()
 programs = {str(p.relative_to(ROOT)) for p in (ROOT / "studies").glob("*.glsl")}
 
 
-def media(name):
+def media_path(name):
     if name.endswith(".mp4"):
         return (ROOT / "cut" if name.startswith("shot-") else OUTPUT) / name
     return WEB / name
@@ -46,7 +46,7 @@ def series():
         cues.append([shot["start"] / 24, name, key])
     slugs = ["reverse-engineering-life", "reverse-engineering-life-10min"]
     slugs.extend(f"shot-{i:02d}" for i in range(1, 8))
-    ready = [slug for slug in slugs if media(slug + ".mp4").is_file()]
+    ready = [slug for slug in slugs if media_path(slug + ".mp4").is_file()]
     settings = (
         f"const rendered={json.dumps(ready)};\n"
         f"const filmChapters={json.dumps(titles)};\n"
@@ -111,7 +111,7 @@ class Handler(http.BaseHTTPRequestHandler):
                     + cid
                     + ("-sm.jpg" if name.endswith("-sm.jpg") else ".jpg")
                 )
-        file = media(name)
+        file = media_path(name)
         if not file.is_file():
             return self.send_error(404)
         size = file.stat().st_size

@@ -6,6 +6,9 @@ import io
 import json
 import os
 import subprocess
+import tempfile
+import threading
+import urllib.request as http
 import zipfile
 
 from order import db, titles
@@ -56,3 +59,52 @@ for i in range(1, 22):
 with zipfile.ZipFile(io.BytesIO(serve.package("covers.zip"))) as archive:
     assert len(archive.namelist()) == 21 and archive.testzip() is None
 print("Verified player scripts, offline studio, film tools and all 21 covers.")
+
+# Exercise the real asset handler without touching the working player or selected cover.
+with (
+    tempfile.TemporaryDirectory() as temp,
+    serve.http.ThreadingHTTPServer(("127.0.0.1", 0), serve.Handler) as server,
+):
+    serve.OUTPUT = Path(temp)
+    serve.cover_state = serve.OUTPUT / "cover.txt"
+    serve.HOST = "127.0.0.1:" + str(server.server_address[1])
+    origin = "http://" + serve.HOST
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def fetch(route, headers=None, data=None):
+        request = http.Request(origin + route, headers=headers or {}, data=data)
+        with http.urlopen(request, timeout=15) as response:
+            return response.read()
+
+    try:
+        assert b"life/series.js" in fetch("/")
+        assert b"Rain rings on a pond" in fetch("/life/covers.html")
+        assert b"LifeSeries" in fetch("/life/series.js")
+        assert json.loads(fetch("/life/cover")) == {"id": "21"}
+        for cid in ("21", "03", "00"):
+            payload = {"id": cid}
+            result = fetch(
+                "/life/cover",
+                {"Origin": origin, "Content-Type": "application/json"},
+                json.dumps(payload).encode(),
+            )
+            assert json.loads(result) == payload
+            for suffix in (".jpg", "-sm.jpg"):
+                stem = "reverse-engineering-life-10min"
+                expected = stem if cid == "00" else "covers/" + cid
+                assert (
+                    fetch("/life/" + stem + suffix)
+                    == Path("web/" + expected + suffix).read_bytes()
+                )
+        for slug in ("reverse-engineering-life", "reverse-engineering-life-10min"):
+            filename = slug + ".mp4"
+            sample = bytes(range(128))
+            (serve.OUTPUT / filename).write_bytes(sample)
+            assert fetch("/life/" + filename, {"Range": "bytes=22-66"}) == sample[22:67]
+        assert (
+            "reverse-engineering-life-10min"
+            in fetch("/life/series.js").decode().splitlines()[0]
+        )
+    finally:
+        server.shutdown()
+print("Verified poster selection, player routes and video byte ranges.")
