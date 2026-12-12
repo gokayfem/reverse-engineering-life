@@ -1,0 +1,3976 @@
+{
+ "items": [
+  {
+   "key": "mechanical/02",
+   "slug": "mechanical-02",
+   "title": "Involute gear pair",
+   "candidate": {
+    "version": "382ef82940f6d247"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "mechanical/01",
+   "slug": "mechanical-01",
+   "title": "Mating screw threads",
+   "candidate": {
+    "version": "3ca8d3f8374baf96"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "mechanical/03",
+   "slug": "mechanical-03",
+   "title": "Ratchet and pawl",
+   "candidate": {
+    "version": "f312d7b388a3925d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "mechanical/04",
+   "slug": "mechanical-04",
+   "title": "Roller-chain links",
+   "candidate": {
+    "version": "8f3152a23d828e0a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "mechanical/05",
+   "slug": "mechanical-05",
+   "title": "Toothed timing belt",
+   "candidate": {
+    "version": "04d63db0fd126f4a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "mechanical/06",
+   "slug": "mechanical-06",
+   "title": "Closed-end compression spring",
+   "candidate": {
+    "version": "083fbcce322505f0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "mechanical/07",
+   "slug": "mechanical-07",
+   "title": "Caged ball bearing",
+   "candidate": {
+    "version": "6095d89bb0f132b8"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "mechanical/08",
+   "slug": "mechanical-08",
+   "title": "Universal joint",
+   "candidate": {
+    "version": "8ab901819612a3c7"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "mechanical/09",
+   "slug": "mechanical-09",
+   "title": "Telescoping tube with collar",
+   "candidate": {
+    "version": "c4a5479e6c9eef70"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "mechanical/10",
+   "slug": "mechanical-10",
+   "title": "Cam and follower",
+   "candidate": {
+    "version": "8cc192f9cd9af05d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    54
+   ]
+  },
+  {
+   "key": "mechanical/11",
+   "slug": "mechanical-11",
+   "title": "Interleaved hinge knuckles",
+   "candidate": {
+    "version": "cf8f4ffdc098a55e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "sculpt/01",
+   "slug": "sculpt-01",
+   "title": "Terraced terrain",
+   "candidate": {
+    "version": "ec067ae37e9d410e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    27
+   ]
+  },
+  {
+   "key": "sculpt/02",
+   "slug": "sculpt-02",
+   "title": "Polished terrazzo",
+   "candidate": {
+    "version": "4c5700ed54b21301"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "sculpt/03",
+   "slug": "sculpt-03",
+   "title": "Impact crater",
+   "candidate": {
+    "version": "c54e112bd81250ed"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    18
+   ]
+  },
+  {
+   "key": "sculpt/04",
+   "slug": "sculpt-04",
+   "title": "Mud cracks",
+   "candidate": {
+    "version": "d7b59db90cd97418"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    27
+   ]
+  },
+  {
+   "key": "sculpt/05",
+   "slug": "sculpt-05",
+   "title": "Hammered copper",
+   "candidate": {
+    "version": "58ed8d15de18723c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "sculpt/06",
+   "slug": "sculpt-06",
+   "title": "Overlapping scales",
+   "candidate": {
+    "version": "10b855d0bd70a799"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "sculpt/07",
+   "slug": "sculpt-07",
+   "title": "Diamond knurling",
+   "candidate": {
+    "version": "d2621a07e8722068"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "sculpt/08",
+   "slug": "sculpt-08",
+   "title": "Panel seams",
+   "candidate": {
+    "version": "04ca475183a66b81"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    54
+   ]
+  },
+  {
+   "key": "sculpt/09",
+   "slug": "sculpt-09",
+   "title": "Layered stone",
+   "candidate": {
+    "version": "1da51965f9b4b152"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "sculpt/10",
+   "slug": "sculpt-10",
+   "title": "Woven denim",
+   "candidate": {
+    "version": "6d4fde85219502cb"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    72
+   ]
+  },
+  {
+   "key": "sculpt/11",
+   "slug": "sculpt-11",
+   "title": "Clay strips",
+   "candidate": {
+    "version": "e26c1221c530ea80"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "sculpt/12",
+   "slug": "sculpt-12",
+   "title": "Faceted gold",
+   "candidate": {
+    "version": "f15af62f2df41877"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "sculpt/13",
+   "slug": "sculpt-13",
+   "title": "Chiseled edges",
+   "candidate": {
+    "version": "83df3807ebefb10f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "sculpt/14",
+   "slug": "sculpt-14",
+   "title": "Trimmed facets",
+   "candidate": {
+    "version": "1768cae382a239d8"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1344,
+    28
+   ]
+  },
+  {
+   "key": "sculpt/15",
+   "slug": "sculpt-15",
+   "title": "Fracture",
+   "candidate": {
+    "version": "79a4406f10621b2b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "sculpt/16",
+   "slug": "sculpt-16",
+   "title": "Engraved grooves",
+   "candidate": {
+    "version": "8329abc56f4a4f9e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "sculpt/17",
+   "slug": "sculpt-17",
+   "title": "Weld bead",
+   "candidate": {
+    "version": "20f3362d09ed8870"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/18",
+   "slug": "sculpt-18",
+   "title": "Peeling paint",
+   "candidate": {
+    "version": "4d4046ac62650ff6"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "sculpt/19",
+   "slug": "sculpt-19",
+   "title": "Gyroid infill",
+   "candidate": {
+    "version": "a21843db8b52a456"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "sculpt/20",
+   "slug": "sculpt-20",
+   "title": "Gathered satin",
+   "candidate": {
+    "version": "78a1fbcf0f6adcbc"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "materials/01",
+   "slug": "materials-01",
+   "title": "Jay feather",
+   "candidate": {
+    "version": "916e8e310d5a60f5"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/02",
+   "slug": "materials-02",
+   "title": "Silk brocade",
+   "candidate": {
+    "version": "56a43a75962434d3"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/04",
+   "slug": "materials-04",
+   "title": "Gelatin mould",
+   "candidate": {
+    "version": "dcdd17a83cd500d2"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1344,
+    28
+   ]
+  },
+  {
+   "key": "materials/05",
+   "slug": "materials-05",
+   "title": "Ruby grapefruit",
+   "candidate": {
+    "version": "cad86aa50d224d8c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "materials/06",
+   "slug": "materials-06",
+   "title": "Soap film",
+   "candidate": {
+    "version": "5f9b60546137b965"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/07",
+   "slug": "materials-07",
+   "title": "Wood end grain",
+   "candidate": {
+    "version": "8eef48d899a7cf16"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "materials/08",
+   "slug": "materials-08",
+   "title": "Ferrofluid",
+   "candidate": {
+    "version": "fc79ea72abebe086"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1344,
+    28
+   ]
+  },
+  {
+   "key": "materials/09",
+   "slug": "materials-09",
+   "title": "Frost dendrite",
+   "candidate": {
+    "version": "8a97a3ca6cdd1256"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/10",
+   "slug": "materials-10",
+   "title": "Opal",
+   "candidate": {
+    "version": "45ae54935254989f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "materials/11",
+   "slug": "materials-11",
+   "title": "Paper honeycomb",
+   "candidate": {
+    "version": "cbfd19ae74c79924"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/12",
+   "slug": "materials-12",
+   "title": "Kelp ribbon",
+   "candidate": {
+    "version": "f4f1ccd11ed05e17"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/13",
+   "slug": "materials-13",
+   "title": "Staghorn coral",
+   "candidate": {
+    "version": "139b0713907cd72a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    13
+   ]
+  },
+  {
+   "key": "materials/14",
+   "slug": "materials-14",
+   "title": "Candle wax",
+   "candidate": {
+    "version": "5cba4103f8198086"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/15",
+   "slug": "materials-15",
+   "title": "Tooled leather",
+   "candidate": {
+    "version": "e789e90d572981d0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/16",
+   "slug": "materials-16",
+   "title": "Succulent rosette",
+   "candidate": {
+    "version": "a0b6d51f6ee80e74"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "materials/17",
+   "slug": "materials-17",
+   "title": "Amber syrup coil",
+   "candidate": {
+    "version": "5d2b69f68e5cc213"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "materials/18",
+   "slug": "materials-18",
+   "title": "Dew on lotus",
+   "candidate": {
+    "version": "8e54340dffe58e95"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/19",
+   "slug": "materials-19",
+   "title": "Damascus steel",
+   "candidate": {
+    "version": "91e7be60221da079"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "materials/20",
+   "slug": "materials-20",
+   "title": "Mushroom gills",
+   "candidate": {
+    "version": "bb598747b399a851"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "sculpt/21",
+   "slug": "sculpt-21",
+   "title": "Selected-edge chamfer and fillet",
+   "candidate": {
+    "version": "cbce037e5faecd45"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/22",
+   "slug": "sculpt-22",
+   "title": "Local planar scrape",
+   "candidate": {
+    "version": "5510bde330b408af"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/23",
+   "slug": "sculpt-23",
+   "title": "Profiled engraving",
+   "candidate": {
+    "version": "b8a11adc1c24fdb5"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/24",
+   "slug": "sculpt-24",
+   "title": "Outline emboss and deboss",
+   "candidate": {
+    "version": "9bffb29d6cfd8251"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/25",
+   "slug": "sculpt-25",
+   "title": "Stepped pocket and rebate",
+   "candidate": {
+    "version": "946a4f1d2fa77b80"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/26",
+   "slug": "sculpt-26",
+   "title": "Fitted inlay",
+   "candidate": {
+    "version": "891bff8e4b3bd4cc"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/27",
+   "slug": "sculpt-27",
+   "title": "Pinch and crease",
+   "candidate": {
+    "version": "79fc150749bbfaf1"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "sculpt/28",
+   "slug": "sculpt-28",
+   "title": "Directional scallop gouge",
+   "candidate": {
+    "version": "6d9cbb46934a67bb"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "fur/01",
+   "slug": "fur-01",
+   "title": "Zebra flank",
+   "candidate": {
+    "version": "0935525bb8a536c9"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/02",
+   "slug": "fur-02",
+   "title": "Rex rabbit flank",
+   "candidate": {
+    "version": "8f9d7384f7a47802"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/03",
+   "slug": "fur-03",
+   "title": "Merino sheep fleece",
+   "candidate": {
+    "version": "261826a77e587090"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    22
+   ]
+  },
+  {
+   "key": "fur/04",
+   "slug": "fur-04",
+   "title": "Red fox brush",
+   "candidate": {
+    "version": "bce88f29ccc7526b"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/05",
+   "slug": "fur-05",
+   "title": "Lion mane",
+   "candidate": {
+    "version": "bc24e1ddf802393e"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/06",
+   "slug": "fur-06",
+   "title": "Musk ox skirt",
+   "candidate": {
+    "version": "1c6193e72dfe89c0"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    22
+   ]
+  },
+  {
+   "key": "fur/07",
+   "slug": "fur-07",
+   "title": "Wild boar shoulder",
+   "candidate": {
+    "version": "71b80ded81a7a591"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/08",
+   "slug": "fur-08",
+   "title": "Sea otter coat",
+   "candidate": {
+    "version": "3d90559bc608885d"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/09",
+   "slug": "fur-09",
+   "title": "Polar bear coat",
+   "candidate": {
+    "version": "642036286ae05e21"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    24
+   ]
+  },
+  {
+   "key": "fur/10",
+   "slug": "fur-10",
+   "title": "North American porcupine",
+   "candidate": {
+    "version": "f2e0d25a52ae0974"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uBgColor": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   "decision": "approved",
+   "exposure": [
+    896,
+    17
+   ]
+  },
+  {
+   "key": "fibres/01",
+   "slug": "fibres-01",
+   "title": "Milkweed seed tuft",
+   "candidate": {
+    "version": "517c7c5b7637ee7d"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.0,
+     0.18,
+     2.55
+    ],
+    "uCamTarget": [
+     0.0,
+     0.12,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.65
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "fibres/02",
+   "slug": "fibres-02",
+   "title": "Dew on spider web",
+   "candidate": {
+    "version": "6b73980611500211"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.15,
+     0.1,
+     2.35
+    ],
+    "uCamTarget": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 36.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.4
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "fibres/03",
+   "slug": "fibres-03",
+   "title": "Translucent silk membrane",
+   "candidate": {
+    "version": "14fdf50731981e36"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.25,
+     0.32,
+     2.45
+    ],
+    "uCamTarget": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 36.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.85
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "fibres/04",
+   "slug": "fibres-04",
+   "title": "Torn paper edge",
+   "candidate": {
+    "version": "b0a9de8e4ab83560"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.1,
+     0.42,
+     2.25
+    ],
+    "uCamTarget": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 34.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.5
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "fibres/05",
+   "slug": "fibres-05",
+   "title": "Bent glass-fibre bundle",
+   "candidate": {
+    "version": "c5d3cde46b03d3f3"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.2,
+     0.22,
+     2.45
+    ],
+    "uCamTarget": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 1.15
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "fibres/06",
+   "slug": "fibres-06",
+   "title": "Copper wire wool",
+   "candidate": {
+    "version": "1070d49a70146e0b"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.15,
+     0.25,
+     2.3
+    ],
+    "uCamTarget": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.35
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "fibres/07",
+   "slug": "fibres-07",
+   "title": "Splayed carbon-fibre tow",
+   "candidate": {
+    "version": "1b166172940a044a"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.3,
+     1.05,
+     3.45
+    ],
+    "uCamTarget": [
+     0.08,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.3
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "fibres/08",
+   "slug": "fibres-08",
+   "title": "Dry grass awns",
+   "candidate": {
+    "version": "1ff842481dec56dd"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.15,
+     0.25,
+     2.55
+    ],
+    "uCamTarget": [
+     0.0,
+     0.1,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.45
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "fibres/09",
+   "slug": "fibres-09",
+   "title": "Frayed hemp rope end",
+   "candidate": {
+    "version": "79ed3b8b0218c003"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.22,
+     0.28,
+     2.4
+    ],
+    "uCamTarget": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "uCamFov": 35.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.35
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "fibres/10",
+   "slug": "fibres-10",
+   "title": "Hyphal mat",
+   "candidate": {
+    "version": "6fca5616cba09a48"
+   },
+   "defaults": {
+    "uTime": 1.2,
+    "uCamPos": [
+     0.0,
+     1.05,
+     2.45
+    ],
+    "uCamTarget": [
+     0.0,
+     -0.08,
+     0.0
+    ],
+    "uCamFov": 36.0,
+    "uLightMask": 7,
+    "uInternalLight": 0.9
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "fibres/11",
+   "slug": "fibres-11",
+   "title": "Dandelion seed dispersal",
+   "candidate": {
+    "version": "3b47aebc5ff4394a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "leaves/01",
+   "slug": "leaves-01",
+   "title": "Ginkgo",
+   "candidate": {
+    "version": "8911bac815e40784"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "leaves/02",
+   "slug": "leaves-02",
+   "title": "Japanese maple",
+   "candidate": {
+    "version": "9ce4d2d5cf5b3384"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "leaves/03",
+   "slug": "leaves-03",
+   "title": "English oak",
+   "candidate": {
+    "version": "c4e90d33b22d0ce2"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/04",
+   "slug": "leaves-04",
+   "title": "Mature Monstera",
+   "candidate": {
+    "version": "7319709b715cda56"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/05",
+   "slug": "leaves-05",
+   "title": "Lotus",
+   "candidate": {
+    "version": "ab6830cc73396905"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "leaves/06",
+   "slug": "leaves-06",
+   "title": "Southern magnolia",
+   "candidate": {
+    "version": "957bb5e3e2157bb5"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/07",
+   "slug": "leaves-07",
+   "title": "Fern frond",
+   "candidate": {
+    "version": "37b1f45ca229a71c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/08",
+   "slug": "leaves-08",
+   "title": "Olive",
+   "candidate": {
+    "version": "f51eb12f16c3035e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/09",
+   "slug": "leaves-09",
+   "title": "Pine needle fascicle",
+   "candidate": {
+    "version": "2eed61bba35ca9a9"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "leaves/10",
+   "slug": "leaves-10",
+   "title": "Grass blade",
+   "candidate": {
+    "version": "ab5ca63e3e567e4c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "leaves/11",
+   "slug": "leaves-11",
+   "title": "Curled leaf transfer",
+   "candidate": {
+    "version": "ddc2b5c901d59c53"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "terrain/01",
+   "slug": "terrain-01",
+   "title": "Glaciated alpine valley",
+   "candidate": {
+    "version": "09904813910e2f32"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/02",
+   "slug": "terrain-02",
+   "title": "Wind-shaped dune sea",
+   "candidate": {
+    "version": "35f77cb83cd9eb94"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/03",
+   "slug": "terrain-03",
+   "title": "Layered sandstone canyon",
+   "candidate": {
+    "version": "d66192ade6297136"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/04",
+   "slug": "terrain-04",
+   "title": "Clay badlands",
+   "candidate": {
+    "version": "6314f472578935bc"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/05",
+   "slug": "terrain-05",
+   "title": "Volcanic basalt coast",
+   "candidate": {
+    "version": "1234c4bb956a1eb1"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/06",
+   "slug": "terrain-06",
+   "title": "Tropical tower karst",
+   "candidate": {
+    "version": "a42b15ee63f75bb8"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/07",
+   "slug": "terrain-07",
+   "title": "Braided glacial outwash",
+   "candidate": {
+    "version": "11411e215f437b4d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/08",
+   "slug": "terrain-08",
+   "title": "Tidal salt marsh",
+   "candidate": {
+    "version": "58a1c09b809e88c2"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/09",
+   "slug": "terrain-09",
+   "title": "Deglaciated granite slab and tarn",
+   "candidate": {
+    "version": "9187c5474ea3903d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/10",
+   "slug": "terrain-10",
+   "title": "Periglacial tundra",
+   "candidate": {
+    "version": "15bbcb3ddfbfd35e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/11",
+   "slug": "terrain-11",
+   "title": "Meteorite impact crater",
+   "candidate": {
+    "version": "c92a2f41108c54fc"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/12",
+   "slug": "terrain-12",
+   "title": "Folded sedimentary hogbacks",
+   "candidate": {
+    "version": "9fbde8e4f94f5149"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    7
+   ]
+  },
+  {
+   "key": "terrain/13",
+   "slug": "terrain-13",
+   "title": "Breached cinder cone and lava field",
+   "candidate": {
+    "version": "4d5fff117bed570b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/14",
+   "slug": "terrain-14",
+   "title": "Tropical coral atoll",
+   "candidate": {
+    "version": "7be681ff3aa929c7"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/15",
+   "slug": "terrain-15",
+   "title": "Evaporite salar",
+   "candidate": {
+    "version": "7e5fca04423a510e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    13
+   ]
+  },
+  {
+   "key": "terrain/16",
+   "slug": "terrain-16",
+   "title": "Wind-eroded yardangs",
+   "candidate": {
+    "version": "18a074e27e38e748"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/17",
+   "slug": "terrain-17",
+   "title": "Geothermal sinter terraces",
+   "candidate": {
+    "version": "9799465117ea15bd"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/18",
+   "slug": "terrain-18",
+   "title": "Submarine hydrothermal vents",
+   "candidate": {
+    "version": "35cdb458edc91a10"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/19",
+   "slug": "terrain-19",
+   "title": "Faulted rift escarpment",
+   "candidate": {
+    "version": "966d4191a5806ac0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/20",
+   "slug": "terrain-20",
+   "title": "Rock-avalanche runout",
+   "candidate": {
+    "version": "8dbb5ecc58b8743b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/21",
+   "slug": "terrain-21",
+   "title": "Spring chalk downs",
+   "candidate": {
+    "version": "4e64459edf5b4736"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/22",
+   "slug": "terrain-22",
+   "title": "Spring prairie potholes",
+   "candidate": {
+    "version": "939a06eda4ca07bd"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/23",
+   "slug": "terrain-23",
+   "title": "Summer coastal redwood ravine",
+   "candidate": {
+    "version": "02d20cc0fc36db04"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    7
+   ]
+  },
+  {
+   "key": "terrain/24",
+   "slug": "terrain-24",
+   "title": "Summer tepui cloud forest",
+   "candidate": {
+    "version": "9ce9b1bdd27b47ee"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/25",
+   "slug": "terrain-25",
+   "title": "Summer lateritic savanna",
+   "candidate": {
+    "version": "a0bed52b6af96283"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    7
+   ]
+  },
+  {
+   "key": "terrain/26",
+   "slug": "terrain-26",
+   "title": "Autumn drumlin country",
+   "candidate": {
+    "version": "cd7c5486d9bc9478"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/27",
+   "slug": "terrain-27",
+   "title": "Autumn birch and peat upland",
+   "candidate": {
+    "version": "07e88dd98219e3d0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/28",
+   "slug": "terrain-28",
+   "title": "Winter corniced ridge",
+   "candidate": {
+    "version": "1b999f693f67c735"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/29",
+   "slug": "terrain-29",
+   "title": "Winter spruce basin and frozen lake",
+   "candidate": {
+    "version": "39808293b161cd25"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/30",
+   "slug": "terrain-30",
+   "title": "Winter sea-ice pressure ridge",
+   "candidate": {
+    "version": "4e9c53235023d0e0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/31",
+   "slug": "terrain-31",
+   "title": "Tidal breach cutaway & sluice weir",
+   "candidate": {
+    "version": "52d1a04e694d8465"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/32",
+   "slug": "terrain-32",
+   "title": "Backlit upland tree stand",
+   "candidate": {
+    "version": "4c58099692260c58"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/33",
+   "slug": "terrain-33",
+   "title": "Wet slate and reed bank",
+   "candidate": {
+    "version": "7093781705cadb42"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    13
+   ]
+  },
+  {
+   "key": "terrain/34",
+   "slug": "terrain-34",
+   "title": "Snow ridge crossing a patch boundary",
+   "candidate": {
+    "version": "9ce1bb99e581287b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/35",
+   "slug": "terrain-35",
+   "title": "Salt-marsh creek fork",
+   "candidate": {
+    "version": "80dfde6b63e15093"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/36",
+   "slug": "terrain-36",
+   "title": "Salt-marsh blocked levee",
+   "candidate": {
+    "version": "37d9024dc3f89a7c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/37",
+   "slug": "terrain-37",
+   "title": "Salt-marsh submerged bank",
+   "candidate": {
+    "version": "3ceb1438928a5bf8"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/38",
+   "slug": "terrain-38",
+   "title": "Spruce fan impostors",
+   "candidate": {
+    "version": "0b653db2166b4192"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/39",
+   "slug": "terrain-39",
+   "title": "Aspen clone mosaic",
+   "candidate": {
+    "version": "bf7299fa5857187e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    7
+   ]
+  },
+  {
+   "key": "terrain/40",
+   "slug": "terrain-40",
+   "title": "Mangrove prop root creek",
+   "candidate": {
+    "version": "4c8a8ed25d4da5ed"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/41",
+   "slug": "terrain-41",
+   "title": "Juniper octahedral impostors",
+   "candidate": {
+    "version": "e0504b3eb5f53585"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    13
+   ]
+  },
+  {
+   "key": "terrain/42",
+   "slug": "terrain-42",
+   "title": "Snag cross card burn",
+   "candidate": {
+    "version": "6117f9161290111d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/43",
+   "slug": "terrain-43",
+   "title": "Willow layered depth",
+   "candidate": {
+    "version": "1ba0c30b71312309"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/44",
+   "slug": "terrain-44",
+   "title": "Sagebrush blue noise steppe",
+   "candidate": {
+    "version": "10ebc301cc254e80"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/45",
+   "slug": "terrain-45",
+   "title": "Beech gap recruitment",
+   "candidate": {
+    "version": "62927a666cb5909e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/46",
+   "slug": "terrain-46",
+   "title": "Alpine cushion exposure",
+   "candidate": {
+    "version": "39d12922b53d4f79"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/47",
+   "slug": "terrain-47",
+   "title": "Marram dune succession",
+   "candidate": {
+    "version": "5ebed973192e1f01"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/48",
+   "slug": "terrain-48",
+   "title": "Heather burn age mosaic",
+   "candidate": {
+    "version": "0cee40d079ae1911"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/49",
+   "slug": "terrain-49",
+   "title": "Saltbush gilgai",
+   "candidate": {
+    "version": "e46338452daaec9c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/50",
+   "slug": "terrain-50",
+   "title": "Krummholz flag treeline",
+   "candidate": {
+    "version": "c08720b6d841489b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "terrain/51",
+   "slug": "terrain-51",
+   "title": "Cloud inversion fir islands",
+   "candidate": {
+    "version": "484aa9153c8da3d9"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/52",
+   "slug": "terrain-52",
+   "title": "Avalanche chute succession",
+   "candidate": {
+    "version": "06a7e51f19a6c1a0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/53",
+   "slug": "terrain-53",
+   "title": "Basalt column amphitheater",
+   "candidate": {
+    "version": "39464c21bc5a9700"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/54",
+   "slug": "terrain-54",
+   "title": "Sandstone fin windows",
+   "candidate": {
+    "version": "c1894b57f1684355"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/55",
+   "slug": "terrain-55",
+   "title": "Limestone pavement grikes",
+   "candidate": {
+    "version": "421d6a157f8c8fd7"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/56",
+   "slug": "terrain-56",
+   "title": "Incised meander neck",
+   "candidate": {
+    "version": "9e1a9bc7528dee4b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    13
+   ]
+  },
+  {
+   "key": "terrain/57",
+   "slug": "terrain-57",
+   "title": "Alluvial fan avulsion",
+   "candidate": {
+    "version": "0b8965958f3f1ef9"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/58",
+   "slug": "terrain-58",
+   "title": "Waterfall plunge amphitheater",
+   "candidate": {
+    "version": "bb5db1afef580c79"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/59",
+   "slug": "terrain-59",
+   "title": "Drumlin esker crosscut",
+   "candidate": {
+    "version": "968f7b11edae74bf"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/60",
+   "slug": "terrain-60",
+   "title": "Rock glacier pressure ridges",
+   "candidate": {
+    "version": "fcf3c84217f907de"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/61",
+   "slug": "terrain-61",
+   "title": "Thermokarst retrogressive slump",
+   "candidate": {
+    "version": "ba7301c49416d406"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    8
+   ]
+  },
+  {
+   "key": "terrain/62",
+   "slug": "terrain-62",
+   "title": "Raised beach staircase",
+   "candidate": {
+    "version": "7c450d8a3b0eff7f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/63",
+   "slug": "terrain-63",
+   "title": "Ria drowned valleys",
+   "candidate": {
+    "version": "a0683d6e6453ac31"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    16
+   ]
+  },
+  {
+   "key": "terrain/64",
+   "slug": "terrain-64",
+   "title": "Tombolo wave shadow",
+   "candidate": {
+    "version": "14cd1443ad3f5784"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    13
+   ]
+  },
+  {
+   "key": "terrain/65",
+   "slug": "terrain-65",
+   "title": "Star dune slipfaces",
+   "candidate": {
+    "version": "1a12b6de73d8ca71"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    13
+   ]
+  },
+  {
+   "key": "terrain/66",
+   "slug": "terrain-66",
+   "title": "Inselberg pediment",
+   "candidate": {
+    "version": "97906c93cf7d3882"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1120,
+    10
+   ]
+  },
+  {
+   "key": "terrain/67",
+   "slug": "terrain-67",
+   "title": "Desert pavement wadi",
+   "candidate": {
+    "version": "61e6b22877990f23"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1024,
+    7
+   ]
+  },
+  {
+   "key": "volumes/01",
+   "slug": "volumes-01",
+   "title": "Backlit cumulus",
+   "candidate": {
+    "version": "08eefb33b1e432af"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "volumes/02",
+   "slug": "volumes-02",
+   "title": "Self shadowed plume",
+   "candidate": {
+    "version": "6448e9b3a1efe149"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1344,
+    28
+   ]
+  },
+  {
+   "key": "volumes/03",
+   "slug": "volumes-03",
+   "title": "Moving oculus",
+   "candidate": {
+    "version": "88ca3c71571e172f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    54
+   ]
+  },
+  {
+   "key": "volumes/04",
+   "slug": "volumes-04",
+   "title": "Valley inversion",
+   "candidate": {
+    "version": "5e106104f78b28f1"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "volumes/05",
+   "slug": "volumes-05",
+   "title": "Vortex ring",
+   "candidate": {
+    "version": "6457861db97a480c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "volumes/06",
+   "slug": "volumes-06",
+   "title": "Slatted window",
+   "candidate": {
+    "version": "8af3f68956d7db24"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/07",
+   "slug": "volumes-07",
+   "title": "Sweeping searchlight",
+   "candidate": {
+    "version": "2d5636ce39e8ef20"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "volumes/08",
+   "slug": "volumes-08",
+   "title": "Dust devil",
+   "candidate": {
+    "version": "527d42031a147a07"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1088,
+    13
+   ]
+  },
+  {
+   "key": "volumes/09",
+   "slug": "volumes-09",
+   "title": "Underwater shimmer",
+   "candidate": {
+    "version": "4c5ca889a67ca4fc"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/10",
+   "slug": "volumes-10",
+   "title": "Eclipse shadow",
+   "candidate": {
+    "version": "59d864780a4a4110"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/11",
+   "slug": "volumes-11",
+   "title": "Crossed aerosol beams",
+   "candidate": {
+    "version": "793fa1d82949d10b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "volumes/12",
+   "slug": "volumes-12",
+   "title": "Chromatic extinction cells",
+   "candidate": {
+    "version": "67362471757ce541"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/13",
+   "slug": "volumes-13",
+   "title": "Auroral curtain",
+   "candidate": {
+    "version": "020e709a5ebc4723"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/14",
+   "slug": "volumes-14",
+   "title": "Soot flame",
+   "candidate": {
+    "version": "cc6b9a9e9e58bfdf"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "volumes/15",
+   "slug": "volumes-15",
+   "title": "Twilight limb",
+   "candidate": {
+    "version": "73b3627886989c7e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    64
+   ]
+  },
+  {
+   "key": "volumes/16",
+   "slug": "volumes-16",
+   "title": "Laser sheet billows",
+   "candidate": {
+    "version": "16948b080afc691a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "volumes/17",
+   "slug": "volumes-17",
+   "title": "Embedded lantern",
+   "candidate": {
+    "version": "0e8a446bf8fd1d63"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/18",
+   "slug": "volumes-18",
+   "title": "Mist against backdrop",
+   "candidate": {
+    "version": "1e3353bf90cde3eb"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "volumes/19",
+   "slug": "volumes-19",
+   "title": "Shock cells",
+   "candidate": {
+    "version": "1ee6af46ecb63c9d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "volumes/20",
+   "slug": "volumes-20",
+   "title": "Second scatter cloud",
+   "candidate": {
+    "version": "e148142ba0974631"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "volumes/21",
+   "slug": "volumes-21",
+   "title": "Dust sheet echo",
+   "candidate": {
+    "version": "6b1ade4f1c16b3bd"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/22",
+   "slug": "volumes-22",
+   "title": "Two deck lidar",
+   "candidate": {
+    "version": "d0c185a5cffc0873"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/23",
+   "slug": "volumes-23",
+   "title": "Range gated fog",
+   "candidate": {
+    "version": "461c154f05410ed6"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/24",
+   "slug": "volumes-24",
+   "title": "Pulsating dust cavity",
+   "candidate": {
+    "version": "83fe181b19c92a0d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "volumes/25",
+   "slug": "volumes-25",
+   "title": "Fluorescent dye",
+   "candidate": {
+    "version": "c3ee007edac31d8f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/26",
+   "slug": "volumes-26",
+   "title": "Bioluminescent wake",
+   "candidate": {
+    "version": "6b9b50a666b2fffe"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/27",
+   "slug": "volumes-27",
+   "title": "Diver colour chart",
+   "candidate": {
+    "version": "d6d0cbabb2c040a7"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/28",
+   "slug": "volumes-28",
+   "title": "Off axis strobe",
+   "candidate": {
+    "version": "f16645638158066c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/29",
+   "slug": "volumes-29",
+   "title": "Cirrus ice halo",
+   "candidate": {
+    "version": "7d6c75112ad78082"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "volumes/30",
+   "slug": "volumes-30",
+   "title": "Plate crystal sundogs",
+   "candidate": {
+    "version": "07c0f4fbac6b62ab"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/31",
+   "slug": "volumes-31",
+   "title": "Ice plate light pillar",
+   "candidate": {
+    "version": "b9ed180fe6b2a6a0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/32",
+   "slug": "volumes-32",
+   "title": "Lunar corona",
+   "candidate": {
+    "version": "174e0a45a2386d1e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/33",
+   "slug": "volumes-33",
+   "title": "Aircraft glory",
+   "candidate": {
+    "version": "bb0dbe80d27ed8d1"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/34",
+   "slug": "volumes-34",
+   "title": "Fogbow to rainbow",
+   "candidate": {
+    "version": "92162914c144c14b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/35",
+   "slug": "volumes-35",
+   "title": "Polarized skylight",
+   "candidate": {
+    "version": "2295887a364d09d0"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1280,
+    27
+   ]
+  },
+  {
+   "key": "volumes/36",
+   "slug": "volumes-36",
+   "title": "Milk pencil beam",
+   "candidate": {
+    "version": "18d36e01843993bb"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/37",
+   "slug": "volumes-37",
+   "title": "Marble relief",
+   "candidate": {
+    "version": "40481d16a7b5cc8a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    18
+   ]
+  },
+  {
+   "key": "volumes/38",
+   "slug": "volumes-38",
+   "title": "Nebula pair",
+   "candidate": {
+    "version": "b7c65400221aec6f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "volumes/39",
+   "slug": "volumes-39",
+   "title": "Zodiacal dust disk",
+   "candidate": {
+    "version": "f02b084d03c5e228"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "volumes/40",
+   "slug": "volumes-40",
+   "title": "Night limb airglow",
+   "candidate": {
+    "version": "b0a549d84b6b2e2a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "volumes/41",
+   "slug": "volumes-41",
+   "title": "Sparse fog sun shaft",
+   "candidate": {
+    "version": "7dda4a927427852e"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "interfaces/01",
+   "slug": "interfaces-01",
+   "title": "Half filled tumbler",
+   "candidate": {
+    "version": "574a98a9a7a40cd2"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "interfaces/02",
+   "slug": "interfaces-02",
+   "title": "Oil over water",
+   "candidate": {
+    "version": "f8ff89c94d7ab566"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "interfaces/03",
+   "slug": "interfaces-03",
+   "title": "Entrained bubbles",
+   "candidate": {
+    "version": "afe70e40b82fd013"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1440,
+    36
+   ]
+  },
+  {
+   "key": "interfaces/04",
+   "slug": "interfaces-04",
+   "title": "Fluted crystal",
+   "candidate": {
+    "version": "6aa4415f0fa15a55"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "interfaces/05",
+   "slug": "interfaces-05",
+   "title": "Submerged lens",
+   "candidate": {
+    "version": "7483bede92219f2c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    17
+   ]
+  },
+  {
+   "key": "interfaces/06",
+   "slug": "interfaces-06",
+   "title": "Inverted air bell",
+   "candidate": {
+    "version": "6c397aaafea356cd"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1216,
+    22
+   ]
+  },
+  {
+   "key": "interfaces/07",
+   "slug": "interfaces-07",
+   "title": "Dye cuvette",
+   "candidate": {
+    "version": "6e4aea8aaebb7fbb"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "interfaces/08",
+   "slug": "interfaces-08",
+   "title": "Ripple dish",
+   "candidate": {
+    "version": "ba599133f89c269c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1088,
+    13
+   ]
+  },
+  {
+   "key": "interfaces/09",
+   "slug": "interfaces-09",
+   "title": "Pendant drop",
+   "candidate": {
+    "version": "e8cdc9cbe3c7183f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "interfaces/10",
+   "slug": "interfaces-10",
+   "title": "Dispersive prism",
+   "candidate": {
+    "version": "bd4a7741df076149"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "construction/01",
+   "slug": "construction-01",
+   "title": "Dovetail joint",
+   "candidate": {
+    "version": "4a967764dcea8b2b"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/02",
+   "slug": "construction-02",
+   "title": "Mortise and tenon",
+   "candidate": {
+    "version": "f177a176c3560666"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/03",
+   "slug": "construction-03",
+   "title": "Scarf joint",
+   "candidate": {
+    "version": "dc5f4a1b8af63d16"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/04",
+   "slug": "construction-04",
+   "title": "Tongue-and-groove boards",
+   "candidate": {
+    "version": "8c6c2fbfd986cd0d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/05",
+   "slug": "construction-05",
+   "title": "Exposed plywood plies",
+   "candidate": {
+    "version": "b932ff521e241773"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/06",
+   "slug": "construction-06",
+   "title": "Lapped corrugated sheet",
+   "candidate": {
+    "version": "31424ce9477d6f95"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/07",
+   "slug": "construction-07",
+   "title": "Standing-seam metal fold",
+   "candidate": {
+    "version": "8ac3917ffc8f2aa9"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/08",
+   "slug": "construction-08",
+   "title": "Brick bond with recessed mortar, including Flemish bond",
+   "candidate": {
+    "version": "285f1f8875e33778"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/09",
+   "slug": "construction-09",
+   "title": "Wedge-shaped arch stones",
+   "candidate": {
+    "version": "72eecc07ccc84a65"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "construction/10",
+   "slug": "construction-10",
+   "title": "Overlapping slate shingles",
+   "candidate": {
+    "version": "b3caf6134ed88879"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1664,
+    60
+   ]
+  },
+  {
+   "key": "construction/11",
+   "slug": "construction-11",
+   "title": "Lead strips joining stained glass",
+   "candidate": {
+    "version": "1ed53bc0777f087a"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/12",
+   "slug": "construction-12",
+   "title": "Dry-stone wall",
+   "candidate": {
+    "version": "408a689c2f9e1d2d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1536,
+    48
+   ]
+  },
+  {
+   "key": "construction/13",
+   "slug": "construction-13",
+   "title": "Clay roof tiles",
+   "candidate": {
+    "version": "f787545cd8601d25"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/14",
+   "slug": "construction-14",
+   "title": "Cobblestones",
+   "candidate": {
+    "version": "6df91fc30b73feb3"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1920,
+    68
+   ]
+  },
+  {
+   "key": "construction/15",
+   "slug": "construction-15",
+   "title": "Glass curtain wall",
+   "candidate": {
+    "version": "ed5d42fbe692b452"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/01",
+   "slug": "textiles-01",
+   "title": "Stockinette knit loops",
+   "candidate": {
+    "version": "27184fb722dcf3d3"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1088,
+    13
+   ]
+  },
+  {
+   "key": "textiles/02",
+   "slug": "textiles-02",
+   "title": "Cable-knit crossings",
+   "candidate": {
+    "version": "53eaf27eccc7e497"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/03",
+   "slug": "textiles-03",
+   "title": "Crochet chain",
+   "candidate": {
+    "version": "8292b3c24a83b155"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/04",
+   "slug": "textiles-04",
+   "title": "Bobbin-lace junctions",
+   "candidate": {
+    "version": "5c48ab6de0cd833f"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/05",
+   "slug": "textiles-05",
+   "title": "Terry-cloth loop pile",
+   "candidate": {
+    "version": "9d2d3c3b03e1244d"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/06",
+   "slug": "textiles-06",
+   "title": "Satin-stitch embroidery following a contour",
+   "candidate": {
+    "version": "ac741a41cca222f3"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/07",
+   "slug": "textiles-07",
+   "title": "Zipper teeth and slider",
+   "candidate": {
+    "version": "a092f28f5a3e4760"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/08",
+   "slug": "textiles-08",
+   "title": "Two-thread lockstitch seam",
+   "candidate": {
+    "version": "bfa36a82d6369751"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/09",
+   "slug": "textiles-09",
+   "title": "Quilted batting between stitches",
+   "candidate": {
+    "version": "062214404b105b53"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/10",
+   "slug": "textiles-10",
+   "title": "Woven selvedge",
+   "candidate": {
+    "version": "3ad3095624ea8899"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/11",
+   "slug": "textiles-11",
+   "title": "Unraveling knit with a dropped stitch",
+   "candidate": {
+    "version": "25ee237b7a96a848"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/12",
+   "slug": "textiles-12",
+   "title": "Velvet",
+   "candidate": {
+    "version": "7c04d88a2c04eece"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/13",
+   "slug": "textiles-13",
+   "title": "Corduroy",
+   "candidate": {
+    "version": "751d366efccb1c3c"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  },
+  {
+   "key": "textiles/14",
+   "slug": "textiles-14",
+   "title": "Chainmail",
+   "candidate": {
+    "version": "dfb10c4aff33a719"
+   },
+   "defaults": {
+    "uTime": 1.2
+   },
+   "decision": "approved",
+   "exposure": [
+    1152,
+    12
+   ]
+  }
+ ]
+}

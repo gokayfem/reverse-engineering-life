@@ -1,0 +1,12 @@
+{
+  "key": "liquids/14",
+  "slug": "liquids-14",
+  "title": "Rain rings on a pond",
+  "defaults": {
+    "uTime": 1.2
+  },
+  "decision": "approved",
+  "candidate": {
+    "version": "d433106baa4e3f24"
+  }
+}

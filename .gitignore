@@ -1,0 +1,29 @@
+# Machine-specific state
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.log
+
+# Local render products
+/movie
+/plates/
+/parts/
+/cut/
+/release/
+/timeline.txt
+/chapters.txt
+/levels.txt
+*.wav
+*.mp4
+*.zip
+*.rgba
+/cover/render-*
+/cover/inspect-*
+/cover/pond-4k.jpg
+/cover/archive/
+
+.ruff_cache/

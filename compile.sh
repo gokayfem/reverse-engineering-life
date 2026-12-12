@@ -1,0 +1,1 @@
+clang++ -std=c++17 -O3 -fobjc-arc -Wno-deprecated-declarations movie.mm -framework Foundation -framework Metal -I/opt/homebrew/opt/jpeg-turbo/include -L/opt/homebrew/opt/jpeg-turbo/lib -lturbojpeg -o movie

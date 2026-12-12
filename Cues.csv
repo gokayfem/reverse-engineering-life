@@ -1,0 +1,247 @@
+Shot,Scene,Timecode,Frame,Chapter,Source,Version,Treatment,Incoming transition,Transition frames
+1,Zodiacal dust disk,00:00:00:00,0,Light before matter,volumes/39,f02b084d03c5e228,Standard,Fade in,0
+2,Nebula pair,00:00:06:00,144,Light before matter,volumes/38,b7c65400221aec6f,Standard,Advection,32
+3,Pulsating dust cavity,00:00:10:12,252,Light before matter,volumes/24,83fe181b19c92a0d,Standard,Particle cloud,36
+4,Dust sheet echo,00:00:14:00,336,Light before matter,volumes/21,6b1ade4f1c16b3bd,Standard,Ripple,28
+5,Eclipse shadow,00:00:17:00,408,Light before matter,volumes/10,59d864780a4a4110,Standard,Luminance,19
+6,Impact crater,00:00:20:00,480,Light before matter,sculpt/03,c54e112bd81250ed,Standard,Radial dive,27
+7,Twilight limb,00:00:22:00,528,Light before matter,volumes/15,73b3627886989c7e,Standard,Horizon,33
+8,Night limb airglow,00:00:25:12,612,Light before matter,volumes/40,b0a549d84b6b2e2a,Standard,Horizon,34
+9,Auroral curtain,00:00:29:00,696,Light before matter,volumes/13,020e709a5ebc4723,Standard,Advection,28
+10,Lunar corona,00:00:32:00,768,Light before matter,volumes/32,174e0a45a2386d1e,Standard,Aperture,18
+11,Cirrus ice halo,00:00:34:12,828,Light before matter,volumes/29,7d6c75112ad78082,Standard,Ripple,27
+12,Plate crystal sundogs,00:00:37:00,888,Light before matter,volumes/30,07c0f4fbac6b62ab,Standard,Luminance,22
+13,Ice plate light pillar,00:00:39:12,948,Light before matter,volumes/31,b9ed180fe6b2a6a0,Standard,Horizon,29
+14,Aircraft glory,00:00:42:12,1020,Light before matter,volumes/33,bb0dbe80d27ed8d1,Standard,Ripple,23
+15,Polarized skylight,00:00:44:12,1068,Light before matter,volumes/35,2295887a364d09d0,Standard,Aperture,23
+16,Fogbow to rainbow,00:00:46:12,1116,Light before matter,volumes/34,92162914c144c14b,Standard,Horizon,32
+17,Backlit cumulus,00:00:49:12,1188,Light before matter,volumes/01,08eefb33b1e432af,Standard,Particle cloud,45
+18,Second scatter cloud,00:00:52:12,1260,Light before matter,volumes/20,e148142ba0974631,Standard,Luminance,17
+19,Valley inversion,00:00:54:12,1308,Light before matter,volumes/04,5e106104f78b28f1,Standard,Advection,34
+20,Mist against backdrop,00:00:58:00,1392,Light before matter,volumes/18,1e3353bf90cde3eb,Standard,Horizon,32
+21,Self shadowed plume,00:01:00:00,1440,A planet takes shape,volumes/02,6448e9b3a1efe149,Standard,Advection,38
+22,Soot flame,00:01:03:00,1512,A planet takes shape,volumes/14,cc6b9a9e9e58bfdf,Standard,Particle cloud,40
+23,Candle wax,00:01:05:00,1560,A planet takes shape,materials/14,5cba4103f8198086,Standard,Cell division,33
+24,Breached cinder cone and lava field,00:01:07:00,1608,A planet takes shape,terrain/13,4d5fff117bed570b,Landscape,Nucleation,33
+25,Meteorite impact crater,00:01:10:00,1680,A planet takes shape,terrain/11,c92a2f41108c54fc,Landscape,Ripple,26
+26,Faulted rift escarpment,00:01:12:00,1728,A planet takes shape,terrain/19,966d4191a5806ac0,Landscape,Fracture,20
+27,Folded sedimentary hogbacks,00:01:14:00,1776,A planet takes shape,terrain/12,9fbde8e4f94f5149,Landscape,Horizon,34
+28,Layered stone,00:01:16:12,1836,A planet takes shape,sculpt/09,1da51965f9b4b152,Standard,Horizon,31
+29,Trimmed facets,00:01:18:12,1884,A planet takes shape,sculpt/14,1768cae382a239d8,Standard,Fracture,22
+30,Chiseled edges,00:01:20:12,1932,A planet takes shape,sculpt/13,83df3807ebefb10f,Standard,Luminance,23
+31,Local planar scrape,00:01:22:12,1980,A planet takes shape,sculpt/22,5510bde330b408af,Standard,Fracture,17
+32,Rock-avalanche runout,00:01:24:12,2028,A planet takes shape,terrain/20,8dbb5ecc58b8743b,Landscape,Advection,34
+33,Basalt column amphitheater,00:01:26:12,2076,A planet takes shape,terrain/53,39464c21bc5a9700,Landscape,Fracture,18
+34,Volcanic basalt coast,00:01:28:12,2124,A planet takes shape,terrain/05,1234c4bb956a1eb1,Landscape,Horizon,33
+35,Sandstone fin windows,00:01:31:12,2196,A planet takes shape,terrain/54,c1894b57f1684355,Landscape,Aperture,24
+36,Layered sandstone canyon,00:01:33:12,2244,A planet takes shape,terrain/03,d66192ade6297136,Landscape,Radial dive,23
+37,Clay badlands,00:01:36:00,2304,A planet takes shape,terrain/04,6314f472578935bc,Landscape,Luminance,23
+38,Wind-eroded yardangs,00:01:38:00,2352,A planet takes shape,terrain/16,18a074e27e38e748,Landscape,Horizon,34
+39,Inselberg pediment,00:01:40:00,2400,A planet takes shape,terrain/66,97906c93cf7d3882,Landscape,Radial dive,28
+40,Dust devil,00:01:42:00,2448,A planet takes shape,volumes/08,527d42031a147a07,Standard,Spiral,24
+41,Wind-shaped dune sea,00:01:45:00,2520,A planet takes shape,terrain/02,35f77cb83cd9eb94,Landscape,Advection,34
+42,Star dune slipfaces,00:01:48:00,2592,A planet takes shape,terrain/65,1a12b6de73d8ca71,Landscape,Horizon,29
+43,Desert pavement wadi,00:01:50:00,2640,A planet takes shape,terrain/67,61e6b22877990f23,Landscape,Luminance,21
+44,Saltbush gilgai,00:01:52:00,2688,A planet takes shape,terrain/49,e46338452daaec9c,Landscape,Cell division,32
+45,Mud cracks,00:01:54:00,2736,A planet takes shape,sculpt/04,d7b59db90cd97418,Standard,Fracture,21
+46,Limestone pavement grikes,00:01:56:00,2784,A planet takes shape,terrain/55,421d6a157f8c8fd7,Landscape,Fracture,19
+47,Evaporite salar,00:01:58:00,2832,A planet takes shape,terrain/15,7e5fca04423a510e,Landscape,Luminance,22
+48,Geothermal sinter terraces,00:02:00:00,2880,The work of water,terrain/17,9799465117ea15bd,Landscape,Advection,39
+49,Glaciated alpine valley,00:02:03:00,2952,The work of water,terrain/01,09904813910e2f32,Landscape,Horizon,27
+50,Deglaciated granite slab and tarn,00:02:06:00,3024,The work of water,terrain/09,9187c5474ea3903d,Landscape,Luminance,22
+51,Braided glacial outwash,00:02:08:12,3084,The work of water,terrain/07,11411e215f437b4d,Landscape,Radial dive,28
+52,Alluvial fan avulsion,00:02:11:12,3156,The work of water,terrain/57,0b8965958f3f1ef9,Landscape,Advection,26
+53,Incised meander neck,00:02:13:12,3204,The work of water,terrain/56,9e1a9bc7528dee4b,Landscape,Spiral,29
+54,Waterfall plunge amphitheater,00:02:16:12,3276,The work of water,terrain/58,bb5db1afef580c79,Landscape,Radial dive,22
+55,Summer tepui cloud forest,00:02:19:12,3348,The work of water,terrain/24,9ce9b1bdd27b47ee,Landscape,Luminance,18
+56,Tropical tower karst,00:02:21:12,3396,The work of water,terrain/06,a42b15ee63f75bb8,Landscape,Horizon,34
+57,Ria drowned valleys,00:02:23:12,3444,The work of water,terrain/63,a0683d6e6453ac31,Landscape,Advection,30
+58,Raised beach staircase,00:02:26:00,3504,The work of water,terrain/62,7c450d8a3b0eff7f,Landscape,Luminance,20
+59,Tombolo wave shadow,00:02:28:00,3552,The work of water,terrain/64,14cd1443ad3f5784,Landscape,Radial dive,25
+60,Tropical coral atoll,00:02:30:00,3600,The work of water,terrain/14,7be681ff3aa929c7,Landscape,Ripple,22
+61,Marram dune succession,00:02:32:12,3660,The work of water,terrain/47,5ebed973192e1f01,Landscape,Horizon,34
+62,Tidal salt marsh,00:02:34:12,3708,The work of water,terrain/08,58a1c09b809e88c2,Landscape,Luminance,19
+63,Salt-marsh creek fork,00:02:36:12,3756,The work of water,terrain/35,80dfde6b63e15093,Landscape,Advection,28
+64,Salt-marsh blocked levee,00:02:38:12,3804,The work of water,terrain/36,37d9024dc3f89a7c,Landscape,Horizon,26
+65,Salt-marsh submerged bank,00:02:40:12,3852,The work of water,terrain/37,3ceb1438928a5bf8,Landscape,Advection,28
+66,Mangrove prop root creek,00:02:42:12,3900,The work of water,terrain/40,4c8a8ed25d4da5ed,Landscape,Radial dive,21
+67,Underwater shimmer,00:02:45:12,3972,The work of water,volumes/09,4c5ca889a67ca4fc,Standard,Horizon,30
+68,Kelp ribbon,00:02:48:12,4044,The work of water,materials/12,f4f1ccd11ed05e17,Standard,Advection,27
+69,Submarine hydrothermal vents,00:02:51:12,4116,The work of water,terrain/18,35cdb458edc91a10,Landscape,Particle cloud,44
+70,Staghorn coral,00:02:55:00,4200,The work of water,materials/13,139b0713907cd72a,Pigment only,Cell division,26
+71,Bioluminescent wake,00:02:57:00,4248,The work of water,volumes/26,6b9b50a666b2fffe,Standard,Particle cloud,36
+72,Ripple dish,00:03:00:00,4320,Inside a drop,interfaces/08,ba599133f89c269c,Standard,Ripple,34
+73,Pendant drop,00:03:03:00,4392,Inside a drop,interfaces/09,e8cdc9cbe3c7183f,Standard,Radial dive,25
+74,Half filled tumbler,00:03:06:12,4476,Inside a drop,interfaces/01,574a98a9a7a40cd2,Standard,Horizon,34
+75,Oil over water,00:03:08:12,4524,Inside a drop,interfaces/02,f8ff89c94d7ab566,Standard,Advection,34
+76,Entrained bubbles,00:03:11:12,4596,Inside a drop,interfaces/03,afe70e40b82fd013,Standard,Nucleation,28
+77,Inverted air bell,00:03:14:12,4668,Inside a drop,interfaces/06,6c397aaafea356cd,Standard,Ripple,29
+78,Submerged lens,00:03:16:12,4716,Inside a drop,interfaces/05,7483bede92219f2c,Standard,Aperture,22
+79,Fluted crystal,00:03:18:12,4764,Inside a drop,interfaces/04,6aa4415f0fa15a55,Standard,Fracture,22
+80,Dispersive prism,00:03:20:12,4812,Inside a drop,interfaces/10,bd4a7741df076149,Standard,Luminance,18
+81,Chromatic extinction cells,00:03:23:12,4884,Inside a drop,volumes/12,67362471757ce541,Standard,Aperture,21
+82,Diver colour chart,00:03:25:12,4932,Inside a drop,volumes/27,d6d0cbabb2c040a7,Standard,Fracture,17
+83,Dye cuvette,00:03:27:12,4980,Inside a drop,interfaces/07,6e4aea8aaebb7fbb,Standard,Horizon,31
+84,Fluorescent dye,00:03:29:12,5028,Inside a drop,volumes/25,c3ee007edac31d8f,Standard,Particle cloud,39
+85,Laser sheet billows,00:03:32:12,5100,Inside a drop,volumes/16,16948b080afc691a,Standard,Advection,33
+86,Ferrofluid,00:03:35:12,5172,Inside a drop,materials/08,fc79ea72abebe086,Standard,Cell division,29
+87,Opal,00:03:38:12,5244,Inside a drop,materials/10,45ae54935254989f,Standard,Luminance,18
+88,Soap film,00:03:41:00,5304,Inside a drop,materials/06,5f9b60546137b965,Standard,Ripple,23
+89,Condensation,00:03:44:00,5376,Inside a drop,shot/01,micro-life,Micro life,Radial dive,40
+90,First division,00:03:52:00,5568,Inside a drop,shot/02,micro-life,Micro life,Match,0
+91,Inheritance,00:04:00:00,5760,What survives,shot/03,micro-life,Micro life,Radial dive,36
+92,Zebra flank,00:04:08:00,5952,What survives,fur/01,0935525bb8a536c9,Pigment only,Spiral,23
+93,Rex rabbit flank,00:04:09:12,5988,What survives,fur/02,8f9d7384f7a47802,Pigment only,Advection,30
+94,Merino sheep fleece,00:04:11:00,6024,What survives,fur/03,261826a77e587090,Pigment only,Cell division,29
+95,Overlapping scales,00:04:12:12,6060,What survives,sculpt/06,10b855d0bd70a799,Pigment only,Fracture,18
+96,Selection,00:04:14:12,6108,What survives,shot/04,micro-life,Micro life,Nucleation,26
+97,Lion mane,00:04:22:12,6300,What survives,fur/05,bc24e1ddf802393e,Pigment only,Particle cloud,30
+98,Musk ox skirt,00:04:24:00,6336,What survives,fur/06,1c6193e72dfe89c0,Pigment only,Spiral,22
+99,Wild boar shoulder,00:04:25:12,6372,What survives,fur/07,71b80ded81a7a591,Pigment only,Advection,26
+100,Sea otter coat,00:04:27:00,6408,What survives,fur/08,3d90559bc608885d,Pigment only,Cell division,30
+101,Polar bear coat,00:04:28:12,6444,What survives,fur/09,642036286ae05e21,Pigment only,Fracture,17
+102,North American porcupine,00:04:30:00,6480,What survives,fur/10,f2e0d25a52ae0974,Pigment only,Aperture,18
+103,Red fox brush,00:04:31:12,6516,What survives,fur/04,bce88f29ccc7526b,Pigment only,Advection,28
+104,Chemical trails,00:04:33:12,6564,What survives,shot/05,micro-life,Micro life,Particle cloud,40
+105,Hyphal mat,00:04:41:12,6756,What survives,fibres/10,6fca5616cba09a48,Standard,Cell division,25
+106,Dew on spider web,00:04:45:00,6840,What survives,fibres/02,6b73980611500211,Standard,Ripple,24
+107,Dew on lotus,00:04:48:00,6912,What survives,materials/18,8e54340dffe58e95,Standard,Aperture,19
+108,Lotus,00:04:51:00,6984,What survives,leaves/05,ab6830cc73396905,Standard,Radial dive,22
+109,Succulent rosette,00:04:54:00,7056,What survives,materials/16,a0b6d51f6ee80e74,Standard,Spiral,26
+110,Mushroom gills,00:04:57:00,7128,What survives,materials/20,bb598747b399a851,Standard,Ripple,28
+111,Milkweed seed tuft,00:05:00:00,7200,Reaching for light,fibres/01,517c7c5b7637ee7d,Standard,Radial dive,33
+112,Dandelion seed dispersal,00:05:03:00,7272,Reaching for light,fibres/11,3b47aebc5ff4394a,Standard,Nucleation,33
+113,Dry grass awns,00:05:06:12,7356,Reaching for light,fibres/08,1ff842481dec56dd,Standard,Advection,27
+114,Grass blade,00:05:08:12,7404,Reaching for light,leaves/10,ab5ca63e3e567e4c,Standard,Horizon,36
+115,Spring prairie potholes,00:05:11:00,7464,Reaching for light,terrain/22,939a06eda4ca07bd,Landscape,Luminance,17
+116,Spring chalk downs,00:05:13:00,7512,Reaching for light,terrain/21,4e64459edf5b4736,Landscape,Horizon,35
+117,Sagebrush blue noise steppe,00:05:15:00,7560,Reaching for light,terrain/44,10ebc301cc254e80,Landscape,Horizon,32
+118,Summer lateritic savanna,00:05:17:00,7608,Reaching for light,terrain/25,a0bed52b6af96283,Landscape,Luminance,18
+119,Summer coastal redwood ravine,00:05:19:12,7668,Reaching for light,terrain/23,02d20cc0fc36db04,Landscape,Radial dive,21
+120,Fern frond,00:05:22:12,7740,Reaching for light,leaves/07,37b1f45ca229a71c,Standard,Particle cloud,43
+121,Mature Monstera,00:05:25:12,7812,Reaching for light,leaves/04,7319709b715cda56,Standard,Cell division,28
+122,Southern magnolia,00:05:28:00,7872,Reaching for light,leaves/06,957bb5e3e2157bb5,Standard,Advection,28
+123,Olive,00:05:30:00,7920,Reaching for light,leaves/08,f51eb12f16c3035e,Standard,Luminance,20
+124,English oak,00:05:32:00,7968,Reaching for light,leaves/03,c4e90d33b22d0ce2,Standard,Horizon,29
+125,Beech gap recruitment,00:05:34:00,8016,Reaching for light,terrain/45,62927a666cb5909e,Landscape,Luminance,20
+126,Willow layered depth,00:05:37:00,8088,Reaching for light,terrain/43,1ba0c30b71312309,Landscape,Advection,26
+127,Juniper octahedral impostors,00:05:40:00,8160,Reaching for light,terrain/41,e0504b3eb5f53585,Landscape,Horizon,30
+128,Krummholz flag treeline,00:05:42:12,8220,Reaching for light,terrain/50,c08720b6d841489b,Landscape,Horizon,30
+129,Pine needle fascicle,00:05:44:12,8268,Reaching for light,leaves/09,2eed61bba35ca9a9,Standard,Ripple,23
+130,Spruce fan impostors,00:05:47:00,8328,Reaching for light,terrain/38,0b653db2166b4192,Landscape,Radial dive,24
+131,Avalanche chute succession,00:05:49:12,8388,Reaching for light,terrain/52,06a7e51f19a6c1a0,Landscape,Luminance,23
+132,Alpine cushion exposure,00:05:52:00,8448,Reaching for light,terrain/46,39d12922b53d4f79,Landscape,Horizon,32
+133,Heather burn age mosaic,00:05:54:00,8496,Reaching for light,terrain/48,0cee40d079ae1911,Landscape,Advection,31
+134,Cloud inversion fir islands,00:05:56:12,8556,Reaching for light,terrain/51,484aa9153c8da3d9,Landscape,Horizon,29
+135,Backlit upland tree stand,00:06:00:00,8640,The turn of the year,terrain/32,4c58099692260c58,Landscape,Luminance,30
+136,Ginkgo,00:06:03:00,8712,The turn of the year,leaves/01,8911bac815e40784,Standard,Advection,25
+137,Japanese maple,00:06:05:00,8760,The turn of the year,leaves/02,9ce4d2d5cf5b3384,Standard,Spiral,28
+138,Aspen clone mosaic,00:06:07:12,8820,The turn of the year,terrain/39,bf7299fa5857187e,Landscape,Cell division,32
+139,Autumn drumlin country,00:06:09:12,8868,The turn of the year,terrain/26,cd7c5486d9bc9478,Landscape,Horizon,30
+140,Autumn birch and peat upland,00:06:11:12,8916,The turn of the year,terrain/27,07e88dd98219e3d0,Landscape,Luminance,21
+141,Wet slate and reed bank,00:06:13:12,8964,The turn of the year,terrain/33,7093781705cadb42,Landscape,Advection,32
+142,Curled leaf transfer,00:06:16:12,9036,The turn of the year,leaves/11,ddc2b5c901d59c53,Standard,Nucleation,26
+143,Snag cross card burn,00:06:18:12,9084,The turn of the year,terrain/42,6117f9161290111d,Landscape,Fracture,18
+144,Snow ridge crossing a patch boundary,00:06:21:00,9144,The turn of the year,terrain/34,9ce1bb99e581287b,Landscape,Horizon,36
+145,Winter corniced ridge,00:06:23:00,9192,The turn of the year,terrain/28,1b999f693f67c735,Landscape,Horizon,27
+146,Winter spruce basin and frozen lake,00:06:25:00,9240,The turn of the year,terrain/29,39808293b161cd25,Landscape,Particle cloud,34
+147,Winter sea-ice pressure ridge,00:06:28:00,9312,The turn of the year,terrain/30,4e9c53235023d0e0,Landscape,Fracture,21
+148,Frost dendrite,00:06:31:00,9384,The turn of the year,materials/09,8a97a3ca6cdd1256,Standard,Ripple,26
+149,Rock glacier pressure ridges,00:06:34:00,9456,The turn of the year,terrain/60,fcf3c84217f907de,Landscape,Radial dive,27
+150,Thermokarst retrogressive slump,00:06:36:00,9504,The turn of the year,terrain/61,ba7301c49416d406,Landscape,Cell division,32
+151,Periglacial tundra,00:06:38:00,9552,The turn of the year,terrain/10,15bbcb3ddfbfd35e,Landscape,Horizon,33
+152,Drumlin esker crosscut,00:06:40:00,9600,The turn of the year,terrain/59,968f7b11edae74bf,Landscape,Horizon,26
+153,Terraced terrain,00:06:42:00,9648,The turn of the year,sculpt/01,ec067ae37e9d410e,Standard,Advection,34
+154,Tidal breach cutaway & sluice weir,00:06:44:12,9708,The turn of the year,terrain/31,52d1a04e694d8465,Landscape,Luminance,19
+155,Cobblestones,00:06:46:12,9756,The turn of the year,construction/14,6df91fc30b73feb3,Standard,Ripple,24
+156,Dry-stone wall,00:06:48:12,9804,The turn of the year,construction/12,408a689c2f9e1d2d,Standard,Fracture,21
+157,Wedge-shaped arch stones,00:06:50:12,9852,The turn of the year,construction/09,72eecc07ccc84a65,Standard,Aperture,20
+158,"Brick bond with recessed mortar, including Flemish bond",00:06:52:12,9900,The turn of the year,construction/08,285f1f8875e33778,Standard,Horizon,35
+159,Glass curtain wall,00:06:54:12,9948,The turn of the year,construction/15,ed5d42fbe692b452,Standard,Luminance,17
+160,Clay roof tiles,00:06:56:00,9984,The turn of the year,construction/13,f787545cd8601d25,Standard,Radial dive,28
+161,Overlapping slate shingles,00:06:58:00,10032,The turn of the year,construction/10,b3caf6134ed88879,Standard,Horizon,34
+162,Lapped corrugated sheet,00:07:00:00,10080,How things hold,construction/06,31424ce9477d6f95,Standard,Fracture,30
+163,Standing-seam metal fold,00:07:01:12,10116,How things hold,construction/07,8ac3917ffc8f2aa9,Standard,Luminance,21
+164,Panel seams,00:07:03:00,10152,How things hold,sculpt/08,04ca475183a66b81,Standard,Horizon,30
+165,Tongue-and-groove boards,00:07:05:00,10200,How things hold,construction/04,8c6c2fbfd986cd0d,Standard,Advection,33
+166,Scarf joint,00:07:07:00,10248,How things hold,construction/03,dc5f4a1b8af63d16,Standard,Fracture,22
+167,Mortise and tenon,00:07:08:12,10284,How things hold,construction/02,f177a176c3560666,Standard,Radial dive,22
+168,Dovetail joint,00:07:10:12,10332,How things hold,construction/01,4a967764dcea8b2b,Standard,Cell division,25
+169,Exposed plywood plies,00:07:12:12,10380,How things hold,construction/05,b932ff521e241773,Standard,Aperture,18
+170,Wood end grain,00:07:14:00,10416,How things hold,materials/07,8eef48d899a7cf16,Standard,Ripple,28
+171,Directional scallop gouge,00:07:16:12,10476,How things hold,sculpt/28,6d9cbb46934a67bb,Standard,Spiral,25
+172,Fitted inlay,00:07:18:00,10512,How things hold,sculpt/26,891bff8e4b3bd4cc,Standard,Fracture,22
+173,Engraved grooves,00:07:19:12,10548,How things hold,sculpt/16,8329abc56f4a4f9e,Standard,Ripple,30
+174,Tooled leather,00:07:21:00,10584,How things hold,materials/15,e789e90d572981d0,Standard,Radial dive,25
+175,Silk brocade,00:07:23:00,10632,How things hold,materials/02,56a43a75962434d3,Standard,Luminance,23
+176,Gathered satin,00:07:25:00,10680,How things hold,sculpt/20,78a1fbcf0f6adcbc,Standard,Advection,33
+177,Translucent silk membrane,00:07:27:12,10740,How things hold,fibres/03,14fdf50731981e36,Standard,Luminance,17
+178,Torn paper edge,00:07:29:12,10788,How things hold,fibres/04,b0a9de8e4ab83560,Standard,Fracture,20
+179,Jay feather,00:07:31:12,10836,How things hold,materials/01,916e8e310d5a60f5,Pigment only,Advection,26
+180,Frayed hemp rope end,00:07:33:00,10872,How things hold,fibres/09,79ed3b8b0218c003,Standard,Spiral,24
+181,Woven denim,00:07:35:00,10920,How things hold,sculpt/10,6d4fde85219502cb,Standard,Horizon,28
+182,Woven selvedge,00:07:36:12,10956,How things hold,textiles/10,3ad3095624ea8899,Standard,Weave,20
+183,Stockinette knit loops,00:07:37:12,10980,How things hold,textiles/01,27184fb722dcf3d3,Standard,Radial dive,20
+184,Cable-knit crossings,00:07:39:00,11016,How things hold,textiles/02,53eaf27eccc7e497,Standard,Spiral,29
+185,Unraveling knit with a dropped stitch,00:07:40:12,11052,How things hold,textiles/11,25ee237b7a96a848,Standard,Weave,20
+186,Crochet chain,00:07:42:00,11088,How things hold,textiles/03,8292b3c24a83b155,Standard,Cell division,20
+187,Bobbin-lace junctions,00:07:43:00,11112,How things hold,textiles/04,5c48ab6de0cd833f,Standard,Luminance,19
+188,Terry-cloth loop pile,00:07:44:12,11148,How things hold,textiles/05,9d2d3c3b03e1244d,Standard,Particle cloud,20
+189,Velvet,00:07:45:12,11172,How things hold,textiles/12,7c04d88a2c04eece,Standard,Horizon,20
+190,Corduroy,00:07:47:00,11208,How things hold,textiles/13,751d366efccb1c3c,Standard,Weave,20
+191,Quilted batting between stitches,00:07:48:00,11232,How things hold,textiles/09,062214404b105b53,Standard,Fracture,17
+192,Two-thread lockstitch seam,00:07:49:12,11268,How things hold,textiles/08,bfa36a82d6369751,Standard,Radial dive,24
+193,Satin-stitch embroidery following a contour,00:07:51:00,11304,How things hold,textiles/06,ac741a41cca222f3,Standard,Advection,25
+194,Splayed carbon-fibre tow,00:07:52:12,11340,How things hold,fibres/07,1b166172940a044a,Standard,Advection,30
+195,Copper wire wool,00:07:54:12,11388,How things hold,fibres/06,1070d49a70146e0b,Standard,Cell division,30
+196,Bent glass-fibre bundle,00:07:56:00,11424,How things hold,fibres/05,c5d3cde46b03d3f3,Standard,Particle cloud,30
+197,Lead strips joining stained glass,00:07:58:00,11472,How things hold,construction/11,1ed53bc0777f087a,Standard,Luminance,18
+198,Marble relief,00:08:00:00,11520,A second nature,volumes/37,40481d16a7b5cc8a,Standard,Luminance,24
+199,Clay strips,00:08:02:00,11568,A second nature,sculpt/11,e26c1221c530ea80,Pigment only,Spiral,24
+200,Polished terrazzo,00:08:03:12,11604,A second nature,sculpt/02,4c5700ed54b21301,Standard,Fracture,16
+201,Faceted gold,00:08:05:12,11652,A second nature,sculpt/12,f15af62f2df41877,Standard,Luminance,16
+202,Hammered copper,00:08:07:12,11700,A second nature,sculpt/05,58ed8d15de18723c,Standard,Spiral,26
+203,Damascus steel,00:08:09:00,11736,A second nature,materials/19,91e7be60221da079,Standard,Advection,24
+204,Diamond knurling,00:08:11:00,11784,A second nature,sculpt/07,d2621a07e8722068,Standard,Radial dive,22
+205,Profiled engraving,00:08:12:12,11820,A second nature,sculpt/23,b8a11adc1c24fdb5,Standard,Luminance,16
+206,Outline emboss and deboss,00:08:14:00,11856,A second nature,sculpt/24,9bffb29d6cfd8251,Standard,Aperture,23
+207,Selected-edge chamfer and fillet,00:08:15:12,11892,A second nature,sculpt/21,cbce037e5faecd45,Standard,Fracture,16
+208,Stepped pocket and rebate,00:08:17:00,11928,A second nature,sculpt/25,946a4f1d2fa77b80,Standard,Horizon,26
+209,Weld bead,00:08:18:12,11964,A second nature,sculpt/17,20f3362d09ed8870,Standard,Advection,24
+210,Chainmail,00:08:20:00,12000,A second nature,textiles/14,dfb10c4aff33a719,Standard,Cell division,28
+211,Zipper teeth and slider,00:08:21:12,12036,A second nature,textiles/07,a092f28f5a3e4760,Standard,Weave,20
+212,Interleaved hinge knuckles,00:08:23:00,12072,A second nature,mechanical/11,cf8f4ffdc098a55e,Standard,Horizon,30
+213,Ratchet and pawl,00:08:25:00,12120,A second nature,mechanical/03,f312d7b388a3925d,Standard,Fracture,16
+214,Involute gear pair,00:08:27:00,12168,A second nature,mechanical/02,382ef82940f6d247,Standard,Spiral,29
+215,Roller-chain links,00:08:30:12,12252,A second nature,mechanical/04,8f3152a23d828e0a,Standard,Advection,24
+216,Toothed timing belt,00:08:33:00,12312,A second nature,mechanical/05,04d63db0fd126f4a,Standard,Horizon,33
+217,Caged ball bearing,00:08:35:00,12360,A second nature,mechanical/07,6095d89bb0f132b8,Standard,Ripple,23
+218,Universal joint,00:08:38:00,12432,A second nature,mechanical/08,8ab901819612a3c7,Standard,Bearing to cap,37
+219,Mating screw threads,00:08:43:12,12564,A second nature,mechanical/01,3ca8d3f8374baf96,Standard,Spiral,21
+220,Telescoping tube with collar,00:08:46:00,12624,A second nature,mechanical/09,c4a5479e6c9eef70,Standard,Radial dive,28
+221,Cam and follower,00:08:48:00,12672,A second nature,mechanical/10,8cc192f9cd9af05d,Standard,Aperture,20
+222,Closed-end compression spring,00:08:50:12,12732,A second nature,mechanical/06,083fbcce322505f0,Standard,Spiral,24
+223,Gyroid infill,00:08:53:00,12792,A second nature,sculpt/19,a21843db8b52a456,Standard,Cell division,28
+224,Paper honeycomb,00:08:55:12,12852,A second nature,materials/11,cbfd19ae74c79924,Standard,Aperture,23
+225,Peeling paint,00:08:57:12,12900,A second nature,sculpt/18,4d4046ac62650ff6,Standard,Fracture,16
+226,Fracture,00:09:00:00,12960,The shape returns,sculpt/15,79a4406f10621b2b,Standard,Particle cloud,40
+227,Pinch and crease,00:09:02:12,13020,The shape returns,sculpt/27,79fc150749bbfaf1,Standard,Spiral,24
+228,Gelatin mould,00:09:04:12,13068,The shape returns,materials/04,dcdd17a83cd500d2,Standard,Advection,29
+229,Amber syrup coil,00:09:06:12,13116,The shape returns,materials/17,5d2b69f68e5cc213,Standard,Spiral,27
+230,Ruby grapefruit,00:09:08:12,13164,The shape returns,materials/05,cad86aa50d224d8c,Standard,Ripple,28
+231,Embedded lantern,00:09:11:00,13224,The shape returns,volumes/17,0e8a446bf8fd1d63,Standard,Luminance,20
+232,Slatted window,00:09:13:12,13284,The shape returns,volumes/06,8af3f68956d7db24,Standard,Horizon,27
+233,Moving oculus,00:09:15:12,13332,The shape returns,volumes/03,88ca3c71571e172f,Standard,Radial dive,27
+234,Sparse fog sun shaft,00:09:18:00,13392,The shape returns,volumes/41,7dda4a927427852e,Standard,Luminance,22
+235,Sweeping searchlight,00:09:20:00,13440,The shape returns,volumes/07,2d5636ce39e8ef20,Standard,Horizon,31
+236,Range gated fog,00:09:22:12,13500,The shape returns,volumes/23,461c154f05410ed6,Standard,Aperture,24
+237,Two deck lidar,00:09:24:00,13536,The shape returns,volumes/22,d0c185a5cffc0873,Standard,Horizon,26
+238,Milk pencil beam,00:09:26:00,13584,The shape returns,volumes/36,18d36e01843993bb,Standard,Ripple,30
+239,Crossed aerosol beams,00:09:28:00,13632,The shape returns,volumes/11,793fa1d82949d10b,Standard,Luminance,21
+240,Shock cells,00:09:30:00,13680,The shape returns,volumes/19,1ee6af46ecb63c9d,Standard,Advection,34
+241,Vortex ring,00:09:32:12,13740,The shape returns,volumes/05,6457861db97a480c,Standard,Ripple,28
+242,Off axis strobe,00:09:35:00,13800,The shape returns,volumes/28,f16645638158066c,Standard,Aperture,20
+243,Tidal bloom,00:09:37:12,13860,The shape returns,shot/06,micro-life,Micro life,Particle cloud,44
+244,Colony,00:09:45:12,14052,The shape returns,shot/07,micro-life,Micro life,Radial dive,42
+245,Night limb airglow,00:09:53:12,14244,The shape returns,volumes/40,b0a549d84b6b2e2a,Standard,Horizon,28
+246,Zodiacal dust disk,00:09:57:00,14328,The shape returns,volumes/39,f02b084d03c5e228,Standard,Advection,28

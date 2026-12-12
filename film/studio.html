@@ -1,0 +1,618 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Reverse Engineering Life</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box} [hidden]{display:none!important}body{color-scheme:dark;background:#101112;color:#eef0ed;margin:0 auto;padding:24px clamp(15px,5vw,65px);max-width:1520px;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}h1{font-size:clamp(22px,3vw,34px);margin:6px 0 20px;letter-spacing:-.045em}button,select,input{font:inherit;color:inherit;padding:8px 12px;cursor:pointer;background:#1a1c1e;border:1px solid #393c3e;border-radius:8px}p{line-height:1.5;color:#cbcfcf}
+main.life-open > :not(.heading):not(#life):not(#progress){display:none!important}
+main:not(.life-open) #life{display:none}
+#life{--accent:#cdf697;--muted:#abb1b4}
+#lf-shortcut{display:flex;align-items:center;justify-content:space-between;color:#d9edc5;background:#20271e;border:1px solid #394733;font-size:13px;padding:10px 11px}
+#lf-shortcut:after{content:'↗';color:var(--lime)}
+.item.life-item img{object-fit:cover}
+.item.life-item small{color:var(--lime)}
+.lf-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.lf-small{font:12px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.02em}
+.lf-down{margin-left:auto}.lf-controls .lf-green{color:#151c11;border-color:transparent;background:var(--accent);font-weight:600;min-width:76px}
+#lf-screen{width:100%;max-width:min(100%,max(850px,108vh));margin:0 auto;background:#030505;aspect-ratio:16/9;overflow:hidden;border-radius:11px}
+#lf-screen>*{width:100%;height:100%;display:block;object-fit:contain}
+#lf-screen canvas{cursor:pointer}
+#lf-screen canvas:fullscreen{width:100vw;height:100vh;background:#000;border-radius:0}
+#lf-playbar{margin:14px auto 0;max-width:min(100%,max(850px,108vh))}
+#life input{accent-color:var(--accent);cursor:pointer;padding:0;margin:0;vertical-align:middle}
+#lf-time{flex:1;min-width:100px}
+#lf-clock{min-width:58px}
+#lf-stat{color:var(--accent)}
+#lf-playbar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+#lf-playbar .lf-sim{gap:18px}
+#lf-zoom{width:90px}
+#lf-bottom{border-top:1px solid #303334;padding-top:17px;margin:20px 0 0}
+#lf-bottom p{margin:0;max-width:90ch}
+.lf-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
+.lf-strip button{border:1px solid #353739;text-align:left;white-space:normal;padding:0;overflow:hidden;display:flex;flex-direction:column;background:#191b1c;font-size:13px}
+.lf-strip button:hover{background:#262a2c;border-color:#62696c}
+.lf-strip button[aria-current=true]{border-color:#839c68;background:#252e21}
+.lf-strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lf-strip span{display:block;padding:10px;font-size:12px;line-height:1.4}
+.lf-strip small{font:11px ui-monospace,monospace;color:#a6c88d;margin-right:4px}
+@media(max-width:1220px){.lf-strip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:670px){.lf-strip{display:flex;overflow:auto;padding:3px 0 10px}.lf-strip button{flex:0 0 143px}.lf-down{margin:0}#lf-time{flex:1 1 35%}.lf-controls button,.lf-controls .btn,.lf-controls select{font-size:13px;padding:8px 9px}#lf-playbar .lf-sim{gap:12px}}
+#lf-record{display:inline-flex;align-items:center;gap:7px}
+#lf-record:before{content:"";display:block;width:8px;height:8px;background:#f58b74;border-radius:50%}
+#lf-record.recording{color:#ffc2ad;background:#442822;border-color:#915a46}
+#lf-record.recording:before{border-radius:1px}
+@media(min-width:851px) and (max-height:850px){
+main.life-open{padding-top:15px}
+main.life-open .heading{margin-bottom:12px}
+#life:has(#lf-canvas:not([hidden])) :is(#lf-screen,#lf-playbar){max-width:min(100%,max(600px,calc(177.78vh - 564px)))}
+#lf-playbar .lf-controls{gap:8px}
+#lf-playbar :is(select,button){padding:8px 10px}
+}
+</style><header class="lf-small">REVERSE ENGINEERING LIFE &nbsp; / &nbsp; WEBGL 2</header><h1></h1><section id="life"></section><script>
+const LifeSources={"culture": "#version 300 es\nprecision highp float;\nuniform vec4 frame,lens;\nin vec2 p;\nflat in vec4 col,def;\nflat in vec3 opt;\nout vec4 color;\nfloat sat(float x){return clamp(x,0.,1.);}\nvec3 hash(vec3 q){\n  q=fract(q*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33);\n  return fract((q.xxy+q.yxx)*q.zyx);\n}\nfloat noise(vec3 p){\n  vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n  return mix(mix(mix(hash(i).x,hash(i+vec3(1,0,0)).x,f.x),mix(hash(i+vec3(0,1,0)).x,hash(i+vec3(1,1,0)).x,f.x),f.y),\n             mix(mix(hash(i+vec3(0,0,1)).x,hash(i+vec3(1,0,1)).x,f.x),mix(hash(i+vec3(0,1,1)).x,hash(i+1.).x,f.x),f.y),f.z);\n}\nfloat ridge(float d,float w){ return exp(-abs(d)/w); }\nfloat fbm(vec3 q){\n  float v=0.,w=.54;\n  for(int i=0;i<5;i++){v+=w*noise(q);q=q.zxy*2.061+4.31;w*=.51;}\n  return v;\n}\n// Microsomes in the cytoplasm, displaced by the organelle flow.\nvec2 granules(vec2 q,float blur){\n  vec2 cell=floor(q),uv=fract(q);\n  vec2 ans=vec2(0.);\n  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){\n    vec2 k=vec2(i,j);\n    vec3 h=hash(vec3(cell+k,3.23));\n    vec2 v=uv-k-.13-h.xy*.74;\n    float radius=.038+.347*h.z*h.z;\n    float d=length(v)-radius;\n    float a=1.-smoothstep(-blur,.02+blur,d);\n    float m=dot(v,vec2(-.72,.67))/radius;\n    ans+=vec2(a*.27,a*pow(max(0.,m+.26),3.)*.62+ridge(d,.023+blur)*.6)*radius/(radius+2.*blur);\n  }\n  return ans;\n}\nvoid main(){\n float typ=def.x,blur=opt.x,aa=opt.y;\n float t=frame.z-(frame.w<.5?8.:0.);vec3 tint=col.rgb;\n // Circle of confusion. Conserve integrated energy as the lens opens.\n if(typ<.5||typ==3.||typ>=4.){\n   float d=length(p);\n   float r=sqrt(1.+blur*blur);\n   float edge=.27*min(blur,1.)+.20*blur+.45*aa+.046;\n   if(d>r+edge)discard;\n   float a=col.a*(1.-smoothstep(r-edge,r+edge,d))/(r*r);\n   float clarity=1./(1.+3.*blur*blur);\n   vec3 n=vec3(p/r,sqrt(max(0.,1.-d*d/(r*r))));\n   float glint=max(dot(n,vec3(-.39,.56,.731)),0.);\n   float wrap=max(0.,dot(n,vec3(-.51,.69,.48)));\n   float rim=ridge(d/r-.84,.105);\n   vec3 outc=tint*(.22+.95*wrap+.51*rim+.23*pow(n.z,4.))+\n             vec3(1.,.975,.86)*pow(glint,26.)*(.46+length(tint)*.73);\n   if(typ==4.)outc=tint*(.54+.65*n.z);\n   outc=mix(tint*(.85+.34*ridge(d/r-.82,.105)),outc,clarity);\n   if(typ==6.){\n     float l=length(p/r-vec2(.083,-.06));\n     float membrane=ridge(d/r-.855,.074);\n     float core=1.-smoothstep(.25,.53,l);\n     float m=1.1-.77*ridge(l-.52,.18);\n     vec3 body=tint*(.31+.41*wrap+.19*rim)*m;\n     vec3 germ=mix(tint,vec3(1.,.77,.4),.16)*1.24;\n     vec3 wall=membrane*(tint*.47+.16*wrap)+vec3(.56,.62,.68)*pow(glint,20.)*.47;\n     outc=mix(outc*.77,mix(body,germ,core)+wall,.71*clarity);\n   }\n   if(typ==5.)outc=tint*(.56+.44*wrap+.28*rim)+.046*pow(glint,24.)+.003*n.z;\n   color=vec4(outc*a,a*(typ==4.?.14:.94));return;\n }\n float wide=max(.0014,aa*.7+blur*.82);\n float s=typ==2.?def.z:0.;\n vec2 q=p;\n float seed=def.w;\n vec3 loc=vec3(q,seed+t*.19);\n float rough=fbm(loc*3.1)-.49;\n float micro=noise(loc*vec3(73.,73.,2.))-.5;\n float wrinkles=(rough*.104+micro*.008)*(.43+.57*smoothstep(.12,.95,length(q)));\n // The squared thickness of a soft union of two vesicles, with a narrowing neck.\n float a=abs(q.x),ra=1.-.201*smoothstep(0.,.89,s);\n float sep=s*1.205;\n float smoothness=.50*(1.-smoothstep(.28,.94,s))+.012;\n float h=max(0.,smoothness-4.*a*sep);\n float hh=ra*ra-dot(vec2(a-sep,q.y),vec2(a-sep,q.y))+\n          h*h/(4.*smoothness)-.125*(1.-smoothstep(.0,.30,s))+wrinkles;\n float dist=hh/(ra+sqrt(abs(hh))+.001);\n if(dist < -max(.035,wide*1.32))discard;\n float thick=sqrt(max(hh,.0));\n vec3 n=normalize(vec3(q.x-sep*clamp(4.*sep*q.x/smoothness,-1.,1.),q.y,thick)+.001);\n float edge=1.-smoothstep(-wide,wide,-dist);\n float rim=ridge(dist-.012,.011+wide)*.012/(wide+.012);\n float halo=ridge(dist,.057+wide)*.057/(wide+.057);\n float flick=fbm(vec3(q*11.,seed+t*.35));\n float line2=ridge(dist-.043-.016*rough,.005+wide)*.007/(.007+wide);\n float light=.28+.72*pow(abs(dot(n.xy,vec2(-.649,.76))),1.9);\n vec3 volume=vec3(.0);float al=.0;\n if(typ==2.){\n   vec2 ad=vec2(fbm(loc*2.7+thick*.73),fbm(loc*3.2+8.+thick*.69))-.5;\n   vec2 flow=q+.19*ad+.018*sin(9.*q.yx+t)+.026*sin(2.*q+t*1.56);\n   float texture1=fbm(vec3(flow*18.,t*.22+seed));\n   float body=smoothstep(.13,.88,texture1+.32*rough);\n   vec2 v1=granules(flow*12.+t*.36,wide*9.);\n   vec2 v2=granules((flow+.023*ad)*32.-t*.41,wide*19.);\n   float mottle=(v1.y+.65*v2.y)*(.65+body*1.35);\n   float gran=noise(vec3(flow*164.,seed+.2*t));\n   float folds=fbm(vec3(flow*vec2(18,25),seed+t*.17+thick*.66));\n   float veins=ridge(folds-.51,.022+wide)*.022/(wide+.022);\n   volume=tint*(.028+.13*body*body+.24*mottle+.062*veins+.026*gran)*(.7+.38*thick);\n   volume+=vec3(1.,.68,.28)*smoothstep(.64,.87,folds)*(.27+v1.y*.6);\n   // The core begins to duplicate before the outer membrane closes.\n   float split=smoothstep(.0,.47,s);\n   vec2 core=flow-vec2(.089*sin(t*1.28),.074*cos(t*.94));\n   core.x=abs(core.x)-sep-.067*split;\n   core.y+=.085*split*sign(q.x);\n   float radius=.309-.064*split;\n   float nd=(length(core*vec2(.94,1.07))+.058*(folds-.5)-radius);\n   float inside=1.-smoothstep(-.018,.012,nd);\n   vec3 amber=vec3(1.,.26,.035);\n   float spot=fbm(vec3(core*15.+q*5.,t*.4+2.1));\n   vec3 center=amber*(.12+pow(spot,3.)*2.+.33*mottle)+vec3(.61,.30,.106)*veins*.62;\n   center*=.76+gran*.58;\n   center+=vec3(1.6,1.,.3)*smoothstep(.58,.85,spot+v1.y*.135);\n   volume=mix(volume,center,.93*inside);\n   volume+=vec3(1.,.49,.12)*(.49*ridge(nd,.017)+.17*ridge(nd,.048))*(.31+flick);\n   volume+=tint*.083*pow(1.-sat(thick/ra),2.);\n   al=.79+.15*inside;\n }else{\n   volume=tint*(.049+.28*flick*flick);\n   al=.35;\n }\n float sharp=1./(1.+blur*9.);\n vec3 surface=tint*(.22*halo+.36*line2+1.48*rim)*light*(.36+flick*1.27);\n surface+=vec3(.68,.94,1.)*pow(max(0.,dot(n,vec3(-.48,.74,.47))),23.)*.37*sharp*(.31+flick);\n surface+=vec3(.6,.87,1.)*pow(max(0.,dot(n,vec3(.69,-.697,.19))),18.)*.51*sharp;\n vec3 finalColor=mix(tint*.14,volume,sharp)*edge+surface;\n color=vec4(finalColor,edge*al+rim*.11)*col.a;\n}\n", "deposit": "#version 300 es\nprecision highp float;\nuniform highp sampler2D bodies,genes;\nout vec4 chemical;\nvoid main(){\n ivec2 cell=ivec2(gl_VertexID%512,gl_VertexID/512);\n vec4 b=texelFetch(bodies,cell,0),g=texelFetch(genes,cell,0);\n gl_Position=vec4(b.xy/vec2(384.,216.)-1.,0.,1.);\n if(b.w<=0.)gl_Position.x=3.;\n gl_PointSize=1.;\n float h=g.x*6.2831853;\n chemical=vec4(cos(h),sin(h),1.,-.105)*.21;\n}\n", "diffuse": "#version 300 es\nprecision highp float;\nuniform highp sampler2D medium;\nuniform int tick,habitat;\nin vec2 uv;\nout vec4 field;\nvoid main(){\n if(tick==0){field=vec4(0.,0.,0.,1.);return;}\n vec2 d=vec2(1./768.,1./432.)*(habitat==3?1.34:1.01);\n vec4 here=texture(medium,uv);\n vec4 avg=(texture(medium,uv+d)+texture(medium,uv-d)+texture(medium,uv+vec2(d.x,-d.y))+texture(medium,uv-vec2(d.x,-d.y)))*.25;\n field=mix(here,avg,.62);\n field.rgb*=habitat==6?.961:habitat==3?.934:.897;\n field.a=clamp(field.a+.046*(1.-field.a),0.,1.);\n}\n", "emulsion": "#version 300 es\nprecision highp float;\nuniform vec4 frame,lens;\nuniform sampler2D plate;\nuniform float bloom;\nin vec2 uv;\nout vec4 color;\nfloat grain(vec2 p){\n vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));\n q+=dot(q,q.yzx+33.33);\n return fract((q.x+q.y)*q.z);\n}\nvec3 scatter(float lod){\n  vec2 d=exp2(lod)/frame.xy*.68;\n  return .25*(textureLod(plate,uv+d,lod).rgb+textureLod(plate,uv-d,lod).rgb+\n             textureLod(plate,uv+vec2(-d.x,d.y),lod).rgb+textureLod(plate,uv+vec2(d.x,-d.y),lod).rgb);\n}\nvoid main(){\n  vec2 u=uv-.5;\n  vec2 fr=u*dot(u,u)*.0034;\n  vec3 c=vec3(texture(plate,uv+fr).r,texture(plate,uv).g,texture(plate,uv-fr).b);\n  float shift=log2(frame.y/1080.);\n  vec3 halo=.4*scatter(2.3+shift)+.34*scatter(4.4+shift)+.36*scatter(6.3+shift);\n  c=(c+bloom*halo)*lens.w;\n  c*=1.-1.85*dot(u,u);\n  vec3 film=clamp(c*(2.51*c+.032)/(c*(2.43*c+.59)+.14),0.,1.);\n  film=pow(film,vec3(.46));\n  float g=grain(gl_FragCoord.xy+floor(frame.z*24.*7.)*.731)-.5;\n  film+=.021*g+vec3(.006,.007,.011);\n  color=vec4(film,1.);\n}\n", "lens": "#version 300 es\nprecision highp float;\nlayout(location=0) in vec4 place;\nlayout(location=1) in vec4 signal;\nlayout(location=2) in vec4 shape;\nuniform vec4 frame,lens;\nout vec2 p;\nflat out vec4 col,def;\nflat out vec3 opt;\nvoid main(){\n  vec2 corner=vec2((gl_VertexID&1)*2-1,(gl_VertexID>>1)*2-1);\n  float zoom=1./max(.5,1.-lens.z*place.z);\n  float blur=abs(place.z-lens.x)*lens.y;\n  float radius=place.w;\n  float aa=1.8/frame.y/zoom;\n  float coc=sqrt(blur*blur+aa*aa*.33);\n  float typ=shape.x;\n  float rx=(typ==2.?2.7:typ==3.?shape.z:1.);\n  vec2 size=vec2(rx,1.);\n  float pad=typ==2.?0.16:typ==1.?0.18:0.04;\n  vec2 xy=corner*(size*radius+radius*pad+1.6*coc+aa);\n  p=xy/radius;\n  if(typ==3.)p.x/=rx;\n  float a=shape.y,c=cos(a),s=sin(a);\n  vec2 pos=zoom*(place.xy+mat2(c,s,-s,c)*xy);\n  gl_Position=vec4(pos.x*frame.y/frame.x,pos.y,0.,1.);\n  col=signal;\n  def=shape;\n  opt=vec3(coc/radius,aa/radius,place.z);\n}\n", "medium": "#version 300 es\nprecision highp float;\nuniform vec4 frame,lens;\nuniform highp sampler2D field;\nuniform vec3 camera;\nin vec2 uv;\nout vec4 color;\nfloat noise2(vec2 x) {\n  vec2 a=floor(x),f=fract(x); f=f*f*(3.-2.*f);\n  vec4 u;\n  // Smooth interpolated lattice\n  vec4 n=vec4(dot(a,vec2(1,57)))+vec4(0.,1.,57.,58.);\n  u=fract(sin(mod(n,628.31853))*827.5);\n  return mix(mix(u.x,u.y,f.x),mix(u.z,u.w,f.x),f.y);\n}\nvoid main(){\n  vec2 q=(uv*2.-1.)*vec2(frame.x/frame.y,1.);\n  float t=frame.z-(frame.w<.5?8.:0.); int scene=int(frame.w);\n  vec2 f=q+vec2(.17,.05)*t;\n  float fog=0.,d=.53;\n  for(int i=0;i<6;i++){\n    fog+=d*noise2(f);\n    f=mat2(1.59,1.24,-1.24,1.59)*f+vec2(.3,.2)*t;\n    d*=.47;\n  }\n  float glow=exp(-1.4*length(q+vec2(1.05, -1.1)))*(1.2+fog*1.8);\n  float glow2=exp(-1.8*length(q-vec2(1.5,-.57)));\n  vec3 water=vec3(.016,.094,.127),warm=vec3(.059,.035,.026);\n  if(scene<=1){float a=smoothstep(-1.7,0.,t);water=mix(water,vec3(.044,.157,.16),a);warm*=1.+a;}\n  if(scene==2)water=vec3(.032,.080,.16);\n  if(scene==3){water=vec3(.09,.053,.027);warm=vec3(.033,.14,.105);}\n  if(scene==4)water=vec3(.032,.032,.047);\n  if(scene==5)water=vec3(.023,.076,.085);\n  color=vec4(vec3(.001,.0025,.004)+water*(.092*fog*fog+glow*.49)+warm*glow2*(.22+fog*.46),1.);\n  if((scene>=2&&scene<=4)||scene==6){\n    vec2 loc=(camera.xy+q*216./camera.z)/vec2(768.,432.);\n    vec4 f=texture(field,loc);\n    float h=atan(f.y,f.x+.000001)/6.2831853;\n    vec3 c=.5+.5*cos(6.2831853*(vec3(.0,.67,.33)+h+.07));\n    vec3 dye=.026+pow(max(vec3(.00001),c),vec3(2.4));\n    color.rgb*=.32;\n    if(scene==3)dye=mix(vec3(.016,.47,.39),vec3(.87,.259,.038),smoothstep(-.54,.54,-sin(6.283*h)));\n    color.rgb+=dye*max(0.,f.b)*(scene==3?.044:.028);\n    if(scene==6)color.rgb=color.rgb*.28+dye*max(0.,f.b)*.021;\n    if(scene==4)color.rgb=vec3(.80,.792,.741)*(.98+.13*fog)*exp(-(1.3-dye*.55)*max(0.,f.b)*.66);\n  }\n}\n", "metabolism": "#version 300 es\n// One fragment per potential cell. The two output textures carry body and inheritance.\nprecision highp float;\nprecision highp int;\nuniform highp sampler2D bodies,genes,medium;\nuniform int tick,habitat,origin;\nuniform ivec2 pairing;\nlayout(location=0) out vec4 body;\nlayout(location=1) out vec4 gene;\nconst float tau=6.2831853;\nvec2 dir(float a){return vec2(cos(a),sin(a));}\nfloat ran(uint a){\n a^=a>>16; a*=0x7feb352du; a^=a>>15;a*=0x846ca68bu; a^=a>>16;\n return float(a)/4294967296.;\n}\nconst vec2 domain=vec2(768.,432.);\nvec4 sense(vec2 p){return texture(medium,p/domain);}\nfloat score(vec2 p,float a,float rad,vec2 family){\n vec4 f=sense(p+dir(a)*rad);\n float related=dot(f.xy,family);\n float crowd=f.b;\n float own=.5*(crowd+related);\n float other=.5*(crowd-related);\n if(habitat==6)return own*.53+other*.21-.5*max(crowd-1.86,0.)+f.a*.24;\n if(habitat==3)return own*.92+other*.20-.26*max(crowd-2.3,0.)+f.a*.18;\n if(habitat==4)return own*.30-other*.089-.34*max(crowd-6.3,0.)+f.a*.091;\n return own*.70-other*.28-.76*max(crowd-3.65,0.)+f.a*.30;\n}\nvoid main(){\n ivec2 slot=ivec2(gl_FragCoord.xy);\n uint id=uint(slot.x+slot.y*512+origin*131);\n uint h=id*7823u+uint(tick)*317701u;\n float a=ran(h),b=ran(h+1u),c=ran(h+2u),d=ran(h+3u),e=ran(h+4u);\n if(tick==0){\n   uint k=uint(floor(a*(habitat==6?9.:habitat==2?11.:habitat==3?410.:22.)))+uint(origin);\n   vec2 center=vec2(ran(k*15u),ran(k*15u+1u));\n   center=mix(vec2(.5),center,habitat==2?.68:1.);\n   if(k==uint(origin))center=vec2(.50,.5);\n   vec2 offset=dir(b*tau)*sqrt(-log(max(.00001,c)))*(habitat==6?16.:habitat==2?18.:habitat==3?6.:11.);\n   float ratio=habitat==6?.12:habitat==2?.029:habitat==3?.29:.102;\n   body=vec4(mod(center*domain+offset,domain),tau*d,e<ratio?.32+.68*ran(h+7u):0.);\n   gene=vec4(fract(ran(k*31u+8u)+.07*(b-.5)),ran(k*37u),ran(k*21u),9.*d);\n   return;\n }\n body=texelFetch(bodies,slot,0);gene=texelFetch(genes,slot,0);\n // XOR is an involution. Each free slot partners at most one source, and\n // parent and offspring agree on the energy split without storage races.\n ivec2 mate=slot^pairing;\n vec4 partner=texelFetch(bodies,mate,0);\n if(body.w<=0.){\n   if(partner.w>.86){\n     gene=texelFetch(genes,mate,0);\n     float sigma=b<.037?.27:(habitat==6?.122:.036);\n     gene.x=fract(gene.x+sigma*(c-.5));\n     gene.yz=clamp(gene.yz+vec2(d-.5,e-.5)*sigma*3.,0.,1.);\n     gene.w=0.;\n     body=vec4(mod(partner.xy+dir(a*tau)*(.7+1.55*d),domain),partner.z+2.1*(b-.5),partner.w*.5);\n   }\n   return;\n }\n if(partner.w<=0.&&body.w>.86)body.w*=.5;\n vec2 pos=body.xy;\n vec4 f=sense(pos);\n float hungry=1.-body.w;\n vec2 family=dir(tau*gene.x);\n float look=habitat==6?mix(2.5,12.,gene.y):habitat==3?mix(3.,7.,gene.y):habitat==4?mix(4.,25.,gene.y):mix(3.,10.,gene.y);\n float spread=habitat==3?.54:.62;\n float ahead=score(pos,body.z,look,family);\n float left=score(pos,body.z+spread,look,family);\n float right=score(pos,body.z-spread,look,family);\n float turn=habitat==6?.10:habitat==3?.35:habitat==4?.167:.28;\n if(ahead<max(left,right))body.z+=turn*(left>right?1.:-1.);\n float speed=(habitat==3?1.22:.85)*(.63+.88*gene.z);\n body.z+=(a-.5)*(habitat==6?.51:habitat==4?.45+.6*gene.y:.17+.49*gene.z)+.029*(gene.y-.5);\n float tm=float(tick)*.009;\n vec2 drift=vec2(sin(pos.y*.068+tm)+cos(pos.y*.033-tm*1.1),cos(pos.x*.042-tm)+sin(pos.x*.027+tm));\n if(habitat==6){\n   float X=pos.x*.034, Y=pos.y*.034;\n   float v=sin(X+sin(1.83*Y+tm))+cos(Y+sin(1.4*X-tm*.7));\n   drift+=vec2(cos(v*3.7+tm),sin(v*3.7+tm))*.81;\n   pos+=drift*.8+dir(body.z)*speed*.54;\n }else pos+=dir(body.z)*speed+drift*(habitat==3?.076:habitat==2?.37:.17);\n body.xy=mod(pos,domain);\n gene.w+=1.;\n // Food is depleted by occupants and slowly returns in fallow areas.\n float intake=.085*f.a/(1.+.127*f.b);\n float cost=.014+.005*speed*speed+.0016*max(0.,f.b-1.2);\n if(habitat==3){intake=.082*f.a/(1.+.072*f.b);cost*=.61;}\n if(habitat==4){intake=.078*f.a/(1.+.056*f.b);cost*=.81;}\n if(habitat==6){intake=.078*f.a/(1.+.042*f.b);cost*=.63;}\n body.w=clamp(body.w+intake-cost,0.,1.28);\n}\n", "population": "#version 300 es\nprecision highp float;\nuniform highp sampler2D bodies,genes;\nuniform vec4 camera;\nuniform int habitat;\nout vec2 p;\nflat out vec4 col,def;\nflat out vec3 opt;\nvec3 pigment(float h){\n vec3 c=.5+.5*cos(6.2831853*(vec3(.0,.67,.33)+h));\n return .017+pow(max(vec3(.00001),c),vec3(2.6));\n}\nvoid main(){\n ivec2 cell=ivec2(gl_InstanceID%512,gl_InstanceID/512);\n vec4 b=texelFetch(bodies,cell,0);\n if(b.w<=0.){gl_Position=vec4(2.,2.,0.,1.);return;}\n vec4 g=texelFetch(genes,cell,0);\n vec2 delta=mod(b.xy-camera.xy+vec2(384,216),vec2(768,432))-vec2(384,216);\n float zoom=camera.z;\n vec2 pt=delta/216.*zoom;\n if(abs(pt.x)>1.9||abs(pt.y)>1.09){gl_Position=vec4(2.,2.,0.,1.);return;}\n float seed=fract(float(gl_InstanceID)*.618034);\n float z=sin(b.x*.027+b.y*.018+g.x*5.)*.65+(seed-.5)*.74;\n float focus=abs(z+.21);\n float vitality=smoothstep(0.,.26,b.w);\n float size=(.49+g.z*.35+.41*seed)*(.46+.54*vitality)*mix(.38,1.,smoothstep(0.,6.,g.w));\n float coc=(habitat==2?.46:.13)*focus*zoom/(2.+zoom);\n if(habitat==3)size*=.68; if(habitat==6)size*=.43; if(habitat==4)size*=.82;\n float rad=size*zoom/216.;\n vec2 k=vec2((gl_VertexID&1)*2-1,(gl_VertexID>>1)*2-1);\n float aa=2./camera.w/rad;\n float blur=length(vec2(coc,aa*.49));\n p=k*(1.08+1.65*blur+aa);\n vec2 pos=pt+p*rad;\n gl_Position=vec4(pos.x*.5625,pos.y,0.,1.);\n vec3 clr=pigment(g.x+.07);\n if(habitat==2)clr=pigment(g.x+.109)*vec3(1.16,.81,1.07);\n if(habitat==4)clr=pigment(g.x+.10)*vec3(.96,.72,1.29);\n if(habitat==6)clr=pigment(g.x+.07)*vec3(1.15,.87,1.3);\n if(habitat==3)clr=mix(vec3(.04,.87,.68),vec3(1.5,.43,.053),smoothstep(-.54,.54,-sin(6.283*g.x)));\n float born=exp(-g.w*.18);\n clr=mix(clr,vec3(1.,.93,.68),.61*born+.024);\n clr*=.22+.65*min(1.,b.w)+.11*seed;\n if(habitat==4)clr=pow(clr,vec3(1.24))*.31;\n col=vec4(clr,.62+.34*vitality);\n opt=vec3(blur,aa,z);def=vec4(habitat==4?5.:habitat==2?6.:habitat==6?4.:0.,0.,0.,0.);\n}\n"};
+// Reverse Engineering Life • offline and realtime WebGL 2 renderer
+// Coordinates are in half-frame heights. Positive z is towards the lens.
+class LifeRenderer {
+  constructor(canvas, sources) {
+    this.canvas=canvas;
+    const gl=this.gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true,depth:false});
+    if(!gl) throw Error('WebGL 2 is unavailable. Play the film instead.');
+    this.float=!!gl.getExtension("EXT_color_buffer_float");
+    this.sources=sources;
+    const program=(vert,frag)=>{
+      const p=gl.createProgram();
+      for (const [type,code] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+        const sh=gl.createShader(type);
+        gl.shaderSource(sh,code); gl.compileShader(sh);
+        if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+        gl.attachShader(p,sh);gl.deleteShader(sh);
+      }
+      gl.linkProgram(p);
+      if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+      return p;
+    };
+    const full='#version 300 es\nout vec2 uv; void main(){uv=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(uv*2.-1.,0.,1.);}';
+    this.program=program;this.bg=program(full,sources.medium);
+    this.subject=program(sources.lens,sources.culture);
+    this.post=program(full,sources.emulsion);
+    this.fbo=gl.createFramebuffer(); this.tex=gl.createTexture();
+    this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+    this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
+    for(let i=0;i<3;i++){
+      gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,16*i);gl.vertexAttribDivisor(i,1);
+    }
+    gl.bindVertexArray(null);
+    this.objects=new Float32Array(12*262144);
+    this.ordered=new Float32Array(this.objects.length);
+    this.bucket=new Int32Array(4096);
+    this.scene=-1;
+  }
+  add(x,y,z,r,red,green,blue,a,kind=0,angle=0,stretch=1,seed=0){
+    if(a<.0005||r<.000001||Math.abs(x)>2.16+2*r||Math.abs(y)>1.4+2*r)return;
+    const q=this.objects;
+    let i=this.n;
+    q[i++]=x;q[i++]=y;q[i++]=z;q[i++]=r;
+    q[i++]=red;q[i++]=green;q[i++]=blue;q[i++]=a;
+    q[i++]=kind;q[i++]=angle;q[i++]=stretch;q[i++]=seed;
+    this.n=i;
+  }
+  // Stable back-to-front sort, including the interior of translucent colonies.
+  sort(){
+    const b=this.bucket,d=this.objects,o=this.ordered;
+    if(this.n>o.length)throw Error('Particle budget exceeded');
+    b.fill(0);
+    for(let i=0;i<this.n;i+=12)b[Math.max(0,Math.min(4095,2048+d[i+2]*512|0))]++;
+    let n=0;
+    for(let k=0;k<b.length;k++){const a=b[k]; b[k]=n; n+=12*a}
+    for(let i=0;i<this.n;i+=12){
+      const k=Math.max(0,Math.min(4095,2048+d[i+2]*512|0)),j=b[k];b[k]+=12;
+      for(let m=0;m<12;m++)o[j+m]=d[i+m];
+    }
+  }
+  draw(scene,t,w,h) {
+    const gl=this.gl;
+    if(gl.isContextLost())throw Error("Graphics context lost. Reload to retry.");
+    if(scene!==this.scene){this.shot=lifeScenes[scene]();this.scene=scene;}
+    this.cam=null;this.n=0;this.focus=0;this.aperture=.066;this.power=1;this.bloom=.28;this.perspective=.14;
+    this.shot(this,t);
+    this.sort();
+    if(this.cam){
+      this.cam[2]*=this.zoom||1;
+      this.dish??=new Dish(this);
+      this.dish.evolve(scene,this.stepTime,this.seed??42);
+      gl.viewport(0,0,w,h);
+    }
+    if(this.w!==w||this.h!==h){
+      this.canvas.width=this.w=w; this.canvas.height=this.h=h;
+      gl.viewport(0,0,w,h);
+      gl.bindTexture(gl.TEXTURE_2D,this.tex);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,this.float?gl.RGBA16F:gl.RGBA,w,h,0,gl.RGBA,this.float?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.tex,0);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('No render target');
+    }
+    const use=(p)=>{
+      gl.useProgram(p);
+      gl.uniform4f(gl.getUniformLocation(p,'frame'),w,h,t,scene);
+      gl.uniform4f(gl.getUniformLocation(p,'lens'),this.focus,this.aperture,this.perspective,this.power);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);gl.bindTexture(gl.TEXTURE_2D,null);
+    gl.disable(gl.BLEND);use(this.bg);
+    if(this.cam){
+      gl.bindTexture(gl.TEXTURE_2D,this.dish.field[this.dish.tick&1].tex[0]);
+      gl.uniform3f(gl.getUniformLocation(this.bg,'camera'),...this.cam);
+    }else {
+      if(!this.blank){
+        this.blank=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.blank);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      }else gl.bindTexture(gl.TEXTURE_2D,this.blank);
+    }
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    use(this.subject);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindVertexArray(this.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,this.ordered.subarray(0,this.n),gl.STREAM_DRAW);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,this.n/12);
+    gl.bindVertexArray(null);if(this.cam)this.dish.draw(this);gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.bindTexture(gl.TEXTURE_2D,this.tex);gl.generateMipmap(gl.TEXTURE_2D);
+    use(this.post);gl.uniform1f(gl.getUniformLocation(this.post,'bloom'),this.bloom);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  close(){this.gl.getExtension('WEBGL_lose_context')?.loseContext()}
+}
+
+// Body and gene textures ping-pong on the GPU. A second pair stores the shared
+// vector scent, density and food. Fixed ticks make a seed repeatable when seeking.
+class Dish {
+ constructor(r){
+  const gl=this.gl=r.gl,src=r.sources;
+  if(!r.float)throw Error('Floating point targets unavailable. Use film playback.');
+  const full='#version 300 es\nout vec2 uv; void main(){uv=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);gl_Position=vec4(uv*2.-1.,0.,1.);}';
+  this.step=r.program(full,src.metabolism);
+  this.diffuse=r.program(full,src.diffuse);
+  this.deposit=r.program(src.deposit,'#version 300 es\nprecision highp float; in vec4 chemical;out vec4 value;void main(){value=chemical;}');
+  this.render=r.program(src.population,src.culture);
+  const pair=(w,h,count)=>Array.from({length:2},()=>{
+    const fb=gl.createFramebuffer(),tex=[];
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+    for(let i=0;i<count;i++){
+      let t=gl.createTexture(); tex.push(t);gl.bindTexture(gl.TEXTURE_2D,t);
+      for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,count===1?gl.LINEAR:gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D,0,count===1?gl.RGBA16F:gl.RGBA32F,w,h,0,gl.RGBA,count===1?gl.HALF_FLOAT:gl.FLOAT,null);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0);
+    }
+    gl.drawBuffers(tex.map((_,i)=>gl.COLOR_ATTACHMENT0+i));
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("Simulation buffer unavailable");
+    return {fb,tex};
+  });
+  this.cells=pair(512,512,2); this.field=pair(768,432,1);
+  this.tick=-1;
+ }
+ use(p,side){
+  const gl=this.gl;
+  gl.useProgram(p);
+  gl.uniform1i(gl.getUniformLocation(p,'tick'),this.tick);
+  gl.uniform1i(gl.getUniformLocation(p,'habitat'),this.habitat);
+  gl.uniform1i(gl.getUniformLocation(p,'origin'),this.seed);
+  const maps=[...this.cells[side].tex,this.field[side].tex[0]];
+  ['bodies','genes','medium'].forEach((name,i)=>{
+   const loc=gl.getUniformLocation(p,name);
+   if(loc===null)return;
+   gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,maps[i]);gl.uniform1i(loc,i);
+  });
+  gl.activeTexture(gl.TEXTURE0);
+ }
+ evolve(habitat,target,seed){
+  const gl=this.gl;
+  if(this.habitat!==habitat||target<this.tick||seed!==this.seed){this.tick=-1;this.habitat=habitat;this.seed=seed;}
+  while(this.tick<target){
+    this.tick++;
+    const side=this.tick&1,old=1-side;
+    gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,this.cells[side].fb);gl.viewport(0,0,512,512);
+    this.use(this.step,old);
+    const hash=Math.imul(this.tick+seed,0x5bd1e995)>>>0;
+    gl.uniform2i(gl.getUniformLocation(this.step,'pairing'),(hash>>>7)&511,(hash>>>19)&511);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,this.field[side].fb);gl.viewport(0,0,768,432);
+    this.use(this.diffuse,old);gl.drawArrays(gl.TRIANGLES,0,3);
+    this.use(this.deposit,side);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,0,262144);
+  }
+  gl.disable(gl.BLEND);
+ }
+ count(){
+   const gl=this.gl;
+   this.readback??=new Float32Array(512*512*4);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,this.cells[this.tick&1].fb);
+   gl.readPixels(0,0,512,512,gl.RGBA,gl.FLOAT,this.readback);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+   let count=0;
+   for(let j=3;j<this.readback.length;j+=4)if(this.readback[j]>0)count++;
+   return count;
+ }
+ draw(r){
+   const gl=this.gl;
+   this.use(this.render,this.tick&1);
+   gl.uniform4f(gl.getUniformLocation(this.render,'camera'),...r.cam,r.h);
+   gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,262144);
+ }
+}
+
+const lifeScenes=(()=>{
+const {sin,cos,sqrt,exp,PI,pow,abs,max,min}=Math,tau=2*PI;
+const mix=(a,b,u)=>a+(b-a)*u;
+const s=(a,b,x)=>{const v=max(0,min(1,(x-a)/(b-a)));return v*v*(3-2*v)};
+function random(n){return ()=>{n=Math.imul(n,1664525)+1013904223|0;return (n>>>0)*2.3283064365386963e-10}}
+function dust(r,t,seed=23,level=1){
+ const u=random(seed);
+ for(let i=0;i<3300;i++){
+   let x=(u()-.5)*5.1,y=(u()-.5)*3.5,z=(u()-.5)*3.45;
+   let w=.001+.004*pow(u(),5), a=(.1+u()*.79)*level;
+   if(i%51===0){w*=6;z=(i%2?1:-1)*(.94+u());a*=.49}
+   let k=u()*6.28, g=u()>.79;
+   r.add(x+.081*sin(6*y+k+t*.62)+t*.047,y+.091*cos(4*x+k+t*.45)+.026*t,z+.13*sin(x+y+t),w,g?1.34:.29,g?.54:.88,g?.17:1.,a,4);
+ }
+}
+function division(){
+ return (r,t)=>{
+   const u=t/8;
+   r.aperture=.069;r.focus=0;r.power=1.02;
+   dust(r,t,71,1.);
+   surroundings(r,t,1);
+ }
+}
+function surroundings(r,t,opacity){
+   const u=Math.max(0,t/8);
+   const rnd=random(71);
+   for(let i=0;i<29;i++){
+     const a=i*2.4,rr=1.68+rnd()*1.34;
+     r.add(rr*cos(a+t*.094),rr*sin(a+t*.094)*.72,-1.16-rnd()*1.81,.064+.34*rnd(),.34,.74,.81,(.14+rnd()*.32)*opacity,1,.23,1,rnd()*17)
+   }
+   let angle=-.38+.49*u-.047*sin(t*.93);
+   let R=.70+.085*sin(u*PI)-.073*u;
+   let state=.38*s(.16,3.4,t)+.62*s(2.4,7.9,t);
+   let x=-.086*sin(u*5.),y=-.054*cos(u*4.9);
+   r.add(x,y,0,R,.27,.84,.9,opacity*.99,2,angle,state,4.7);
+   for(let i=0;i<3400;i++){
+     const h=rnd()*2-1,l=sqrt(1-h*h),a=rnd()*tau+.35*Math.min(t,2)+.15*sin(t);
+     const m=sqrt(rnd())*(1-.201*s(.0,.89,state));
+     const v=m*l*cos(a),b=m*l*sin(a);
+     const X=v+1.205*state*(v>0?1:-1)*s(0,.68,abs(v)+state*.7);
+     const z=R*m*h;
+     const w=.00055+.0058*pow(rnd(),6);
+     const gold=rnd()>.73;
+     r.add(x+R*(cos(angle)*X-sin(angle)*b),y+R*(sin(angle)*X+cos(angle)*b),z,w,gold?2.4:.53,gold?1.:1.62,gold?.23:1.81,.67*opacity,0)
+   }
+}
+function population(id){
+ return ()=>(r,t)=>{
+   const u=Math.min(1,t/8);
+   r.power=id===4?1.14:id===6?.78:.94;r.bloom=id===4?.041:id===6?.32:.237;
+   r.cam=id===6?[384-20*u,216-20*sin(u*4.1),1.31+.42*sin(PI*u)]:id===2?[384+34*u,216-10*sin(u*3.14),1.38+11*exp(-3.8*u)]:
+         id===3?[384+71*u,216+33*u,1.06+2.33*(1-u)*(1-u)]:
+         [384+68*u,216+8*sin(u*5),2.57+.99*sin(6.28*u+.47)];
+   r.stepTime=Math.floor((id===2?0:id===3?8:id===6?25:39)+t*(id===6?48:24)+1e-5);
+ }
+}
+// A membrane condensing out of an advected suspension. Nested currents rotate
+// in different planes before the final radial constraint tightens.
+function suspension(){
+ const rnd=random(8813),N=98840,data=new Float32Array(N*8);
+ for(let i=0;i<N;i++){
+   const j=i*8;
+   data[j]=rnd()*tau;data[j+1]=2*rnd()-1;
+   data[j+2]=rnd()-.5;data[j+3]=rnd();
+   data[j+4]=rnd();data[j+5]=rnd();data[j+6]=rnd();
+   data[j+7]=rnd();
+ }
+ return (r,t)=>{
+   let u=t/8,h=s(0,1,u),field=1-s(0.,.963,u);
+   let scale=.702+1.16*field, tilt=1.25-.84*h,ca=cos(tilt),sa=sin(tilt);
+   r.aperture=.011+u*.012;r.power=1.1;r.bloom=.38;
+   r.focus=(.73*field+.15+.13*sin(u*5))*(1-s(.9,1,u));
+   r.perspective=.112;
+   let finish=s(.8,1,u);
+   r.aperture=mix(r.aperture,.069,finish);
+   r.perspective=mix(r.perspective,.14,finish);r.power=mix(1.1,1.02,finish);r.bloom=mix(.38,.28,finish);
+   dust(r,t-8,71,1.35-.35*finish);
+   for(let i=0;i<N;i++){
+     let k=i*8,a=data[k],v=data[k+1],w=data[k+2],q=data[k+3],b=data[k+4],l=data[k+5],o=data[k+6],c=data[k+7];
+     let f=.12*sin(4*a+t*.55+v*7.3)+.06*cos(v*10.6-a*2.1-t*.87)+.027*sin(13*a+t*.63+v*13.3);
+     const flow=v+f;
+     const ribbon=sin(flow*18+1.61*sin(7*flow)+t*.59);
+     const cloud=i%11===0;
+     let angle=a+.44*t+.46*sin(flow*3+t*.67)+field*(flow*2.2+.45*sin(6*flow+t*.21));
+     let radial=1+field*(.26*ribbon+.39*sin(flow*5.1+t*.71)+.094*sin(a*4.6+7*v+t)+w*(.1+.36*b*b))+.028*f;
+     if(cloud)radial+=.92*w;
+     let lat=v+.35*field*f;
+     const height=scale*lat*(.9+.1*h)+field*(.18*ribbon+.15*sin(t+4*a))+.013*w;
+     let radius=scale*sqrt(max(.0001,1-v*v))*radial+.009*w;
+     let x=radius*cos(angle),z=radius*sin(angle),y=height;
+     let Y=y*ca-z*sa,Z=z*ca+y*sa;
+     x+=field*.26;Y+=.37*field-.054*h;
+     let warm=s(.42,.85,.88*sin(flow*8+3.*sin(t*.44+flow*8))+.71*ribbon+.23*o);
+     if(cloud)warm=.93;
+     const depth=.13+.87*s(-.82,.64,Z);
+     const spark=pow(c,9.)*1.9;
+     const pool=.5+.5*sin(v*8+t*.84);
+     let m=(.1+spark+.61*pool)*depth*(.41+1.5*s(.1,.93,ribbon*.5+.5));
+     const size=(.00115+.00174*q+.0043*pow(l,12))*scale;
+     r.add(x,Y,Z,size,(.043+1.74*warm)*m,(.75-.39*warm)*m,(.92-.873*warm)*m,.74*(1-s(.87,1,u)),0);
+   }
+   let core=s(.39,1,u);
+   if(core>0)surroundings(r,t-8,core);
+ }
+}
+// Geodesic daughter clusters nested in a slowly spinning translucent sphere.
+// Each point is transformed in three dimensions before aperture integration.
+function colony(){
+ const rnd=random(701),items=[];
+ const bead=(x,y,z,r,hue,a=1,kind=0)=>items.push([x,y,z,r,hue,a,kind,rnd()]);
+ function shell(cx,cy,cz,R,N,hue,phase,child){
+   for(let i=0;i<N;i++){
+     let v=(i+.5)/N*2-1;
+     let a=i*2.3999632+phase;
+     let x=sqrt(1-v*v)*cos(a),y=sqrt(1-v*v)*sin(a),z=v;
+     let rr=R*(1+.022*sin(6*x+phase+2*y)*sin(9*y+3*z)+.009*rnd());
+     let k=R/sqrt(N),w=k*(.44+.47*rnd());
+     let X=cx+rr*x,Y=cy+rr*y,Z=cz+rr*z;
+     let h=sin(4*x+5*z+phase)+sin(6*y-5*z+phase)+sin(8*x-6*y);
+     let tint=hue+.19*sin(4*z+phase)+.12*rnd();
+     if(!child){
+       if(h<-.84&&rnd()>.127)continue;
+       tint=h>1.2?.44+.14*rnd():.12+.18*rnd();
+       if(rnd()<.018)tint=.9;
+     }
+     bead(X,Y,Z,w,tint,.89);
+     if(i%3===0||child)bead(X-w*.4,Y+w*.36,Z+w*.78,w*.37,tint+.1,.79,4);
+     if(!child){
+       const m=1+Math.floor(3*rnd());
+       for(let j=0;j<m;j++){
+         let p=rr+k*(.86*j+1.1);
+         bead(cx+x*p+k*sin(j+y*5)*.36,cy+y*p+k*cos(z*8-j)*.37,cz+z*p,w*(.31+.12*rnd()),tint,.82);
+       }
+     }
+   }
+ }
+
+ shell(0,0,0,1,11700,0,13,false);
+ // Coreless vesicles carry the larger clusters inside the common membrane.
+ const centers=[];
+ for(let i=0;i<2600&&centers.length<29;i++){
+   const x=rnd()*1.52-.76,y=rnd()*1.52-.76,z=rnd()*1.52-.76;
+   const R=.077+.176*pow(rnd(),1.6);
+   if(sqrt(x*x+y*y+z*z)+R>.871||centers.some(([u,v,w,r])=>(u-x)**2+(v-y)**2+(w-z)**2<(r+R+.047)**2))continue;
+   centers.push([x,y,z,R]);
+   let hue=rnd()>.31?.75+.27*rnd():.29+.2*rnd();
+   shell(x,y,z,R,Math.round(26000*R*R)+210,hue,8*rnd(),true);
+   bead(x,y,z,R,hue,.65,1);
+   for(let j=0;j<350;j++){
+     let a=rnd()*tau,b=2*rnd()-1,k=sqrt(1-b*b),D=R*.85*sqrt(rnd());
+     bead(x+cos(a)*k*D,y+b*D,z+sin(a)*k*D,R*(.009+.042*pow(rnd(),3)),hue*.82,.64);
+   }
+ }
+ for(let i=0;i<12000;i++){
+   let a=rnd()*tau,b=rnd()*2-1,k=sqrt(1-b*b),D=.94*pow(rnd(),.32);
+   bead(cos(a)*k*D,b*D,sin(a)*k*D,.0015+.0035*rnd(),.29+.54*rnd(),.54);
+ }
+ return (r,t)=>{
+   let u=t/8,sw=s(0,1,u),A=.7+.227*t,B=.43+.22*sin(.44*t);
+   let ca=cos(A),sa=sin(A),cb=cos(B),sb=sin(B);
+   let scale=.726+1.25*(1-sw)*(1-sw)+.20*(1-u);
+   r.aperture=.014;r.focus=.17+.74*(1-sw)+.24*cos(t*1.34)*(1-u);
+   r.power=.81;r.bloom=.27;r.perspective=.096;
+   let dx=-.46*(1-sw)+.056*sin(u*4.46),dy=.54*(1-sw)-.036;
+   dust(r,t,213,1.37);
+   const randomBG=random(88);
+   for(let i=0;i<76;i++){
+     let a=i*2.4+.036*t,k=randomBG()*2.8+1.16,z=-.92-randomBG()*2.1;
+     let R=.023+.258*pow(randomBG(),3.6);
+     let x=k*cos(a)+.4*(1-u),y=.85*k*sin(a);
+     r.add(x,y,z,R,.08,.48,.38,.36,1,0,1,i*.5);
+     for(let j=0;j<160;j++){
+       let h=randomBG()*tau,b=2*randomBG()-1,d=sqrt(1-b*b);
+       r.add(x+R*cos(h)*d,y+R*sin(h)*d,z+b*R,R*.064,.066,.52,.31,.31);
+     }
+   }
+   r.add(dx,dy,0,scale,.086,.56,.51,.41,1,0,1,.21);
+   for(let i=0;i<items.length;i++){
+     const point=items[i],x=point[0],y=point[1],z=point[2],w=point[3],h=point[4],fade=point[5],type=point[6],seed=point[7];
+     const u=x*ca-z*sa,v=x*sa+z*ca;
+     const X=scale*u+dx,Y=scale*(y*cb-v*sb)+dy,Z=scale*(y*sb+v*cb);
+     let hot=s(.56,.87,h);
+     const shine=sin(8*x+4*y+6*z+t*2.11)*.5+.5;
+     let light=(.105+.95*s(-.95,.61,Z/scale))*(.63+.48*shine)*(.49+.85*seed);
+     light*=1+3.21*pow(shine,19)*s(.7,1,seed);
+     const green=s(.28,.65,h);
+     r.add(X,Y,Z,scale*w,(.048+.23*green+hot*1.67)*light,(.68+.12*green-.507*hot)*light,(.64-.52*green-.086*hot)*light,fade,type,0,1,seed*12);
+   }
+ }
+}
+return [suspension,division,population(2),population(3),population(4),colony,population(6)];
+})();
+
+// The full sequence and its independently playable studies.
+const LifeSeries=(()=>{
+const data=[
+ [0,'Condensation','A cloud of mineral blue and amber particles folds inward. As the currents slow, they settle against a single translucent membrane.',6.35],
+ [1,'First division','Two bright cores drift apart. The membrane stretches around them and closes at the narrowest point.',4.37],
+ [2,'Inheritance','Each division splits a cell’s energy between two descendants. Small changes in color, speed and sensing distance accumulate along a lineage.',4.23],
+ [4,'Selection','On the pale slide, fast cells pay more to move. When a patch is depleted, some lineages disappear while others expand into fresh territory.',2.1],
+ [3,'Chemical trails','Cells leave a signal that spreads and fades. Neighbors follow the strongest trace, braiding loose clusters into a network.',2.2],
+ [6,'Tidal bloom','Currents pull the population into plumes. The color of each plume records the traits passed from parent to offspring.',2.34],
+ [5,'Colony','A rotating shell of cells comes into focus. Smaller colonies drift into view through gaps in the outer layer.',6.5]
+];
+const root='/life/';
+const pad=n=>String(n).padStart(2,'0');
+const items=data.map(([id,title,description,at],i)=>({id,title,description,at,key:'life/'+pad(i+1),slug:'shot-'+pad(i+1),life:true,num:i+1,simulation:[2,3,4,6].includes(id)}));
+const film={key:'life/film',title:'Reverse Engineering Life',slug:'reverse-engineering-life',life:true,film:true};
+const all=[...items,film];
+const thumb=i=>root+i.slug+'-sm.jpg';
+const $=id=>document.getElementById('lf-'+id);
+let player=null;
+function stop(){if(player){player();player=null;}}
+function mount(node,item,go,offline=false){
+ stop();
+ const isFilm=item.film,sim=item.simulation;
+ let frameId=0,playing=false,renderer=null,seed=42,at=item.at??0,prev=0,dirty=false,active=true;
+ const stage=offline?'':`<video id="lf-video" playsinline controls preload="metadata" poster="${root+item.slug}.jpg" src="${root+item.slug}.mp4" ${isFilm?'':'loop hidden'}></video>`;
+ const tools=offline?'':`<div class="lf-controls">
+ ${isFilm?'<span class="lf-small">01:00 &nbsp; / &nbsp; 24 FPS &nbsp; / &nbsp; STEREO</span>':'<div class="group"><button class="sel" id="lf-live" aria-pressed="true">Live shader</button><button id="lf-clip" aria-pressed="false">Rendered clip</button></div><button id="lf-film">Full film ↗</button>'}
+ <a class="btn lf-down" href="${root+item.slug}.mp4" download>${isFilm?'Download MP4':'Original clip'} ↓</a><a class="btn" href="/life/source.zip" download="reverse-engineering-life-source.zip">Source ↓</a></div>`;
+ const canvas=isFilm?'':`<canvas id="lf-canvas" aria-label="${item.title} shader" width="1280" height="720"></canvas>`;
+ const play=isFilm?'':`<div id="lf-playbar">
+ <div class="lf-controls">
+ <button id="lf-play" class="lf-green">Play</button><button id="lf-reset" aria-label="Start over" title="Start over">↺</button>
+ <input type="range" min="0" max="800" value="${Math.round(at*100)}" id="lf-time" aria-label="Study time">
+ <output class="lf-small" id="lf-clock"></output>
+ <select id="lf-speed" aria-label="Speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+ <select id="lf-quality" aria-label="Live resolution"><option value="640">360p</option><option value="960">540p</option><option selected value="1280">720p</option><option value="1920">1080p</option></select>
+ <button id="lf-record" title="Save a silent recording of this live run, up to 60 seconds">Record</button>
+ <button id="lf-full" aria-label="Full screen" title="Full screen">⛶</button>
+ </div>
+ ${sim?`<div class="lf-controls lf-sim">
+ <span class="lf-small" id="lf-stat"></span>
+ <button id="lf-seed" title="Run this habitat with a different starting population">New seed</button>
+ <label><input type="checkbox" id="lf-grow"> Keep evolving</label>
+ <label>Zoom <input type="range" id="lf-zoom" aria-label="Magnification" min="1" max="5" value="1" step=".1"></label>
+ </div>`:''}
+ </div><p id="lf-error" hidden role="status"></p>`;
+ const cards=items.map(i=>`<button data-num="${i.num}" aria-current="${item===i}">${offline?'':'<img src="'+thumb(i)+'" alt="">' }<span><small>${pad(i.num)}</small> ${i.title}</span></button>`).join('');
+ node.innerHTML=tools+`<div id="lf-screen">${stage+canvas}</div>`+play+
+ `<div id="lf-bottom">${isFilm?'<div class="lf-small">EXPLORE THE SEVEN STUDIES</div>':'<p>'+item.description+'</p>'}
+ <div class="lf-strip">${cards}</div></div>`;
+ node.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>go(items[+b.dataset.num-1].key));
+ const video=$('video');
+ let recorder=null,timer;
+ function finishTake(){
+   if(!recorder)return;
+   clearTimeout(timer);
+   if(recorder.state!=='inactive')recorder.stop();
+   recorder=null;
+   $('record').textContent='Record';$('record').classList.remove('recording');$('quality').disabled=false;
+   if(sim)$('seed').disabled=false;
+ }
+ function pause(){
+   cancelAnimationFrame(frameId);playing=false;finishTake();
+   if(!isFilm)$('play').textContent='Play';
+ }
+ const visibility=()=>{if(document.hidden)pause()};
+ document.addEventListener('visibilitychange',visibility);
+ player=()=>{
+    active=false;pause();document.removeEventListener('visibilitychange',visibility);
+    if(video){video.pause();video.removeAttribute('src');video.load();}
+    if(renderer)renderer.close();
+    node.replaceChildren();
+ };
+ if(isFilm)return;
+ const cv=$('canvas'),timeline=$('time'),clock=$('clock');
+ const growing=()=>sim&&$('grow').checked;
+ let lastRead=-1,initial=true;
+ const liveMode=enabled=>{
+   if(enabled)video.pause();else pause();
+   video.hidden=enabled;cv.hidden=!enabled;$('playbar').hidden=!enabled;
+   for(const name of ['live','clip']){
+     const sel=(name==='live')===enabled;
+     $(name).classList.toggle('sel',sel);$(name).setAttribute('aria-pressed',sel);
+   }
+ };
+ if(!offline){
+   $('film').onclick=()=>go(film.key);
+   $('live').onclick=()=>liveMode(true);
+   $('clip').onclick=()=>liveMode(false);
+ }
+ function draw(){
+   if(!active)return;
+   try{
+     if(!renderer)renderer=new LifeRenderer(cv,LifeSources);
+     const w=+$('quality').value;
+     renderer.seed=seed;
+     renderer.zoom=sim?+$('zoom').value:1;
+     renderer.draw(item.id,at,w,w*9/16);
+     timeline.value=Math.min(at,8)*100;
+     clock.textContent=at.toFixed(2)+' s';
+     if(sim&&(!playing||performance.now()-lastRead>640||lastRead<0)){
+       let count=renderer.dish.count();
+       $('stat').textContent='Seed '+seed+'   ·   '+count.toLocaleString('en-US')+' cells';
+       lastRead=performance.now();
+     }
+   }catch(e){
+     pause();$('error').textContent=e.message;$('error').hidden=false;
+     if(video){liveMode(false);$('live').disabled=true;}
+     else cv.hidden=true;
+   }
+ }
+ function step(now){
+   if(!playing||!active)return;
+   const dt=Math.min(.125,(now-prev)/1000);
+   if(dt>=.031){
+     prev=now;at+=dt*(+$('speed').value);
+     if(at>=8&&!growing()){at=8;pause();}
+     draw();
+   }
+   if(playing)frameId=requestAnimationFrame(step);
+ }
+ function toggle(){
+   if(playing){pause();return;}
+   if(initial||at>=8&&!growing())at=0;
+   initial=false;prev=performance.now();playing=true;$('play').textContent='Pause';
+   draw();if(playing)frameId=requestAnimationFrame(step);
+ }
+ const record=$('record');
+ const formats=['video/mp4;codecs=avc1.42E028','video/mp4','video/webm;codecs=vp9','video/webm'];
+ const mime=window.MediaRecorder&&cv.captureStream&&formats.find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime)record.hidden=true;
+ record.onclick=()=>{
+    if(recorder){finishTake();return;}
+    let stream;
+    try{
+      const chunks=[],ext=mime.includes('mp4')?'mp4':'webm';
+      const name=item.slug+(sim?'-seed-'+seed:'')+'-take.'+ext;
+      stream=cv.captureStream(30);
+      const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:20000000});
+      rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      rec.onstop=()=>{
+        stream.getTracks().forEach(track=>track.stop());
+        if(!chunks.length)return;
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob(chunks,{type:mime}));a.download=name;
+        document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      };
+      rec.onerror=()=>{finishTake();if(active){$('error').textContent='Recording failed. Try a lower resolution.';$('error').hidden=false;}};
+      rec.start(1000);recorder=rec;
+      record.textContent='Save take';record.classList.add('recording');$('quality').disabled=true;
+      if(sim)$('seed').disabled=true;
+      timer=setTimeout(finishTake,60000);
+      if(!playing)toggle();
+    }catch(e){
+      stream?.getTracks().forEach(track=>track.stop());finishTake();
+      $('error').textContent='Recording unavailable. '+e.message;$('error').hidden=false;
+    }
+ };
+ $('play').onclick=cv.onclick=toggle;
+ $('reset').onclick=()=>{at=0;initial=false;prev=performance.now();draw()};
+ $('quality').onchange=draw;
+ $('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(cv.requestFullscreen)cv.requestFullscreen().catch(()=>{});};
+ timeline.oninput=()=>{
+    pause();initial=false;at=+timeline.value/100;
+    if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;draw()});}
+ };
+ if(sim){
+   $('seed').onclick=()=>{seed=(seed*731+1789)%99991;if(at>8)at=0;lastRead=-1;draw()};
+   $('grow').onchange=()=>{if(!growing()&&at>=8){pause();at=8;draw()}};
+   $('zoom').oninput=draw;
+ }
+ draw();
+}
+return {mount,stop,items:all,thumb};
+})();
+
+function study(key){
+ const i=LifeSeries.items.find(i=>i.key===key&&!i.film)||LifeSeries.items[0];
+ document.querySelector('h1').textContent=i.title;
+ LifeSeries.mount(document.querySelector('#life'),i,study,true);
+}
+study(location.hash.slice(1));
+</script></html>

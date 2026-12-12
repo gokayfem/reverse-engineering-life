@@ -1,0 +1,53 @@
+;FFMETADATA1
+title=Reverse Engineering Life
+artist=gokaygokay
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=60000
+title=Light before matter
+[CHAPTER]
+TIMEBASE=1/1000
+START=60000
+END=120000
+title=A planet takes shape
+[CHAPTER]
+TIMEBASE=1/1000
+START=120000
+END=180000
+title=The work of water
+[CHAPTER]
+TIMEBASE=1/1000
+START=180000
+END=240000
+title=Inside a drop
+[CHAPTER]
+TIMEBASE=1/1000
+START=240000
+END=300000
+title=What survives
+[CHAPTER]
+TIMEBASE=1/1000
+START=300000
+END=360000
+title=Reaching for light
+[CHAPTER]
+TIMEBASE=1/1000
+START=360000
+END=420000
+title=The turn of the year
+[CHAPTER]
+TIMEBASE=1/1000
+START=420000
+END=480000
+title=How things hold
+[CHAPTER]
+TIMEBASE=1/1000
+START=480000
+END=540000
+title=A second nature
+[CHAPTER]
+TIMEBASE=1/1000
+START=540000
+END=600000
+title=The shape returns

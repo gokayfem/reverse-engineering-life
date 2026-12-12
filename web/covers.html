@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover selection · Reverse Engineering Life</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f0f2f0;--line:#333635;--muted:#adb3af;--lime:#cdf697;--tile:#191b1c}
+body{margin:0;background:#0f1011;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+button{background:none;border:0;line-height:1.2;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button:hover,a:hover{color:var(--lime)}
+.wrap{width:min(94%,1860px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.bar,.row,.actions,.meta,.viewer-top{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:64px;justify-content:space-between}
+header a{font-weight:500}
+code,.mini,.n,time{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.mini{letter-spacing:.085em;text-transform:uppercase}
+header .mini,code{color:var(--lime)}
+h1,h2{margin:0;letter-spacing:-.046em;font-weight:580}
+h1{font-size:clamp(29px,3.1vw,52px)}
+h2{font-size:24px}
+.bar{justify-content:space-between;flex-wrap:wrap;margin:30px 0 22px}
+.bar p{color:var(--muted);margin:7px 0 0;line-height:1.55}
+.actions{flex-wrap:wrap;gap:8px}
+.control{white-space:nowrap;border:1px solid #393d3d;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;background:#1a1c1e;gap:6px}
+.control:hover{border-color:#5c625d;background:#252925}
+.group{display:flex;gap:2px;align-items:center;background:#1d1f20;padding:3px;border-radius:9px}
+.group button{color:var(--muted);padding:9px 12px;font-size:13px;white-space:nowrap}
+.group button[aria-pressed="true"]{background:#393d3c;border-radius:7px;color:#fff}
+#saved[aria-pressed="true"],#saved[aria-pressed="true"] span{color:var(--lime)}
+#bar{display:flex;align-items:center;gap:12px;padding:0 0 17px;justify-content:space-between;flex-wrap:wrap}
+#current{color:var(--muted);display:inline-flex;align-items:center;gap:12px;font-size:13px}
+#current button{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;margin:0 auto 55px}
+@media(min-width:1650px){#choices{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1080px){#choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}}
+@media(max-width:520px){#choices{grid-template-columns:1fr}}
+#choices.feed{grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:13px}
+#choices.feed .meta{padding:8px;gap:7px}
+#choices.feed .name{font-size:12px}
+#choices.feed .star{font-size:18px;width:27px;height:28px}
+.card{border:1px solid #2b2d2e;background:var(--tile);border-radius:11px;overflow:hidden;transition:border .12s}
+.card:hover{border-color:#697069}
+.card.chosen{border-color:var(--lime)}
+.picture,.picture img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.picture:focus-visible{outline-offset:-3px}
+.meta{min-height:45px;padding:6px 10px 6px 13px;gap:10px}
+.n{color:var(--lime);font-size:13px;letter-spacing:.035em}
+.name{font-weight:510;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
+.star{display:grid;place-items:center;margin-left:auto;flex-shrink:0;color:#aeb2b2;font-size:21px;width:32px;height:32px}
+.star[aria-pressed=true]{color:var(--lime)}
+.chosen .n:before{content:'✓ '}
+#empty{text-align:center;padding:10vh 0;color:var(--muted)}
+dialog{padding:0;border:none;background:#181a1b;color:inherit;border-radius:14px;max-height:97dvh;width:min(94vw,calc((100dvh - 180px)*1.77778),1600px);max-width:96vw;box-shadow:0 22px 90px #000b}
+dialog::backdrop{background:#050607ed}
+body:has(dialog[open]){overflow:hidden}
+.viewer-top,.viewer-bottom{padding:13px 18px;justify-content:space-between}
+.viewer-top{gap:8px}
+.viewer-bottom{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.viewer-bottom .actions{flex:auto;justify-content:flex-end}
+.viewer-top .control{padding:0;min-height:32px;width:36px;font-size:18px}
+.viewer-top .mini{margin-right:auto}
+.viewer-bottom small{display:block;margin-top:5px;color:var(--muted)}
+#hero{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+#apply{background:var(--lime);color:#202a16;font-weight:590;border-color:var(--lime)}
+#apply:disabled{opacity:.7;cursor:default}
+#notify{background:#232820;color:var(--lime);text-align:center;font-weight:500;padding:10px}
+#notify:empty{display:none}
+#viewerStar[aria-pressed=true]{color:var(--lime)}
+@media(max-width:850px){dialog{width:94vw}.viewer-bottom .actions{justify-content:flex-start}.bar{margin-top:23px;gap:18px}.mini{font-size:10px}.wrap{width:93%}.actions .control{padding:8px 10px;font-size:13px}.viewer-top,.viewer-bottom{padding:12px}.viewer-bottom{gap:12px}}
+@media(max-width:520px){.actions{gap:5px}.group button{padding:8px 9px}header .mini{display:none}.viewer-top .mini{letter-spacing:0}#choices.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#choices.feed .meta{padding:4px 5px;min-height:36px}.viewer-bottom .actions{width:100%}#apply{flex:auto}.viewer-bottom h2{font-size:20px}#bar{gap:15px}.control{font-size:13px}#viewerStar{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <a href="/?collection=life#life/feature">← &nbsp; Reverse Engineering Life</a>
+ <span class="mini">gokaygokay &nbsp; / &nbsp; 10:00</span>
+</div></header>
+<main class="wrap">
+ <div class="bar"><div><h1>Choose a cover</h1><p>20 film frames and a 4K title cover. Open a frame to see it at full size or star it to compare later.</p></div>
+ <div class="actions"><a class="control" href="covers.zip" download="Reverse Engineering Life - 21 Thumbnails.zip">Download all 21 ↓</a></div></div>
+ <div id="bar"><div class="actions"><div class="group" aria-label="Filter covers"><button id="all" aria-pressed="true">All 21</button><button id="saved" aria-pressed="false">★ Shortlist <span id="count">0</span></button></div>
+ <div class="group" aria-label="Preview scale"><button id="large" aria-pressed="true">Grid</button><button id="small" aria-pressed="false">Feed size</button></div></div>
+ <div id="current"><span id="selection" role="status"></span><button id="restore" hidden>Restore original</button></div></div>
+ <section id="choices" aria-label="Cover options"></section><p id="empty" hidden>Star a frame in All 21 to add it here.</p>
+</main>
+<dialog id="viewer" aria-labelledby="title">
+ <div class="viewer-top"><span class="mini" id="position"></span>
+ <button class="control" id="back" aria-label="Previous frame" title="Previous frame (←)">←</button>
+ <button class="control" id="next" aria-label="Next frame" title="Next frame (→)">→</button>
+ <button class="control" id="close" aria-label="Close preview" title="Close (Esc)">×</button></div>
+ <img id="hero" alt="">
+ <div class="viewer-bottom"><div><h2 id="title"></h2><small id="time"></small></div>
+ <div class="actions"><button id="viewerStar" class="control"></button>
+ <a class="control" id="download">JPG ↓</a><button class="control" id="apply">Use as cover</button></div></div>
+ <div id="notify" role="status"></div>
+</dialog>
+<script>
+const cuts=[
+  {
+    "id": "01",
+    "frame": 5697,
+    "name": "First division",
+    "category": "Micro life",
+    "time": "03:57:09",
+    "file": "01-first-division",
+    "study": "life/02"
+  },
+  {
+    "id": "02",
+    "frame": 294,
+    "name": "Stellar nursery",
+    "category": "Space",
+    "time": "00:12:06",
+    "file": "02-stellar-nursery",
+    "study": "volumes/24"
+  },
+  {
+    "id": "03",
+    "frame": 6948,
+    "name": "Dew on lotus",
+    "category": "Nature",
+    "time": "04:49:12",
+    "file": "03-dew-on-lotus",
+    "study": "materials/18"
+  },
+  {
+    "id": "04",
+    "frame": 12485,
+    "name": "Universal joint",
+    "category": "Mechanics",
+    "time": "08:40:05",
+    "file": "04-universal-joint",
+    "study": "mechanical/08"
+  },
+  {
+    "id": "05",
+    "frame": 13982,
+    "name": "Tidal bloom",
+    "category": "Micro life",
+    "time": "09:42:14",
+    "file": "05-tidal-bloom",
+    "study": "life/06"
+  },
+  {
+    "id": "06",
+    "frame": 654,
+    "name": "Night airglow",
+    "category": "Space",
+    "time": "00:27:06",
+    "file": "06-night-airglow",
+    "study": "volumes/40"
+  },
+  {
+    "id": "07",
+    "frame": 5519,
+    "name": "Condensation",
+    "category": "Micro life",
+    "time": "03:49:23",
+    "file": "07-condensation",
+    "study": "life/01"
+  },
+  {
+    "id": "08",
+    "frame": 3420,
+    "name": "Karst towers",
+    "category": "Nature",
+    "time": "02:22:12",
+    "file": "08-karst-towers",
+    "study": "terrain/06"
+  },
+  {
+    "id": "09",
+    "frame": 4848,
+    "name": "Prism",
+    "category": "Optics",
+    "time": "03:22:00",
+    "file": "09-prism",
+    "study": "interfaces/10"
+  },
+  {
+    "id": "10",
+    "frame": 14193,
+    "name": "Colony",
+    "category": "Micro life",
+    "time": "09:51:09",
+    "file": "10-colony",
+    "study": "life/07"
+  },
+  {
+    "id": "11",
+    "frame": 2616,
+    "name": "Star dunes",
+    "category": "Nature",
+    "time": "01:49:00",
+    "file": "11-star-dunes",
+    "study": "terrain/65"
+  },
+  {
+    "id": "12",
+    "frame": 6645,
+    "name": "Chemical trails",
+    "category": "Micro life",
+    "time": "04:36:21",
+    "file": "12-chemical-trails",
+    "study": "life/05"
+  },
+  {
+    "id": "13",
+    "frame": 7319,
+    "name": "Seed dispersal",
+    "category": "Nature",
+    "time": "05:04:23",
+    "file": "13-seed-dispersal",
+    "study": "fibres/11"
+  },
+  {
+    "id": "14",
+    "frame": 5340,
+    "name": "Soap film",
+    "category": "Optics",
+    "time": "03:42:12",
+    "file": "14-soap-film",
+    "study": "materials/06"
+  },
+  {
+    "id": "15",
+    "frame": 9420,
+    "name": "Frost crystal",
+    "category": "Nature",
+    "time": "06:32:12",
+    "file": "15-frost-crystal",
+    "study": "materials/09"
+  },
+  {
+    "id": "16",
+    "frame": 7704,
+    "name": "Redwood ravine",
+    "category": "Nature",
+    "time": "05:21:00",
+    "file": "16-redwood-ravine",
+    "study": "terrain/23"
+  },
+  {
+    "id": "17",
+    "frame": 6195,
+    "name": "Selection",
+    "category": "Micro life",
+    "time": "04:18:03",
+    "file": "17-selection",
+    "study": "life/04"
+  },
+  {
+    "id": "18",
+    "frame": 13770,
+    "name": "Vortex ring",
+    "category": "Optics",
+    "time": "09:33:18",
+    "file": "18-vortex-ring",
+    "study": "volumes/05"
+  },
+  {
+    "id": "19",
+    "frame": 8790,
+    "name": "Japanese maple",
+    "category": "Nature",
+    "time": "06:06:06",
+    "file": "19-japanese-maple",
+    "study": "leaves/02"
+  },
+  {
+    "id": "20",
+    "frame": 6462,
+    "name": "Cell walls",
+    "category": "Micro life",
+    "time": "04:29:06",
+    "file": "20-cell-walls",
+    "study": ""
+  }
+];
+const $=id=>document.getElementById(id), grid=$('choices'), viewer=$('viewer');
+cuts.unshift({id:'21',name:'Rain rings on a pond',category:'Shader cover',file:'21-rain-rings-on-a-pond',study:'liquids/14',titled:true});
+const savedKey='reverse-engineering-life-shortlist-v1';
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch{}
+let current='00',filtered=false,active=null,busy=false;
+const visible=()=>cuts.filter(c=>!filtered||saved.has(c.id));
+function mark(btn,val){btn.setAttribute('aria-pressed',String(val))}
+function draw(){
+ const list=visible();
+ mark($('all'),!filtered);mark($('saved'),filtered);
+ $('count').textContent=saved.size;
+ $('selection').textContent=current==='00'?'Current cover · Original frame':'Current cover · '+current+' '+cuts.find(c=>c.id===current).name;
+ $('restore').hidden=current==='00';
+ $('empty').hidden=list.length!==0;
+ grid.replaceChildren();
+ for(const c of list){
+  const card=document.createElement('article');
+  card.className='card'+(c.id===current?' chosen':'');
+  card.innerHTML=`<button class="picture" aria-label="Preview ${c.id} ${c.name}"><img width="640" height="360" style="height:auto" src="covers/${c.id}-sm.jpg" alt=""></button>
+    <div class="meta"><span class="n">${c.id}</span><button class="name">${c.name}</button><button class="star" title="Shortlist ${c.name}" aria-label="Shortlist ${c.name}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id)?'★':'☆'}</button></div>`;
+  card.querySelector('.picture').onclick=card.querySelector('.name').onclick=()=>openFrame(c);
+  card.querySelector('.star').onclick=()=>toggle(c);
+  grid.append(card);
+ }
+}
+function toggle(c){
+ if(saved.has(c.id))saved.delete(c.id);else saved.add(c.id);
+ try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}
+ draw();if(viewer.open)sync();
+}
+function sync(){
+ const c=active;
+ $('apply').textContent=current===c.id?'✓ Current cover':'Use as cover';
+ $('apply').disabled=busy||current===c.id;
+ mark($('viewerStar'),saved.has(c.id));
+ $('viewerStar').textContent=saved.has(c.id)?'★ Saved':'☆ Shortlist';
+ $('back').disabled=$('next').disabled=visible().length<2;
+}
+function openFrame(c){
+ active=c;
+ $('title').textContent=c.id+'  '+c.name;
+ $('time').textContent=c.titled?'liquids/14   ·   Shader time 1.36 s':c.time.slice(0,5)+' in the film   ·   Frame '+c.frame;
+ $('position').textContent=c.category+(c.titled?'   /   3840 × 2160':'   /   1920 × 1080');
+ $('hero').src='covers/'+c.id+'.jpg';$('hero').alt=c.name;
+ $('download').href=$('hero').src;$('download').download=c.file+'.jpg';
+ $('notify').textContent='';
+ sync();
+ if(!viewer.open)viewer.showModal();
+}
+function step(dir){
+ const list=visible();
+ if(list.length<2)return;
+ const j=list.indexOf(active);
+ openFrame(list[j<0?(dir>0?0:list.length-1):(j+dir+list.length)%list.length]);
+}
+function size(small){
+ grid.classList.toggle('feed',small);
+ mark($('large'),!small);mark($('small'),small);
+}
+$('large').onclick=()=>size(false);$('small').onclick=()=>size(true);
+$('all').onclick=()=>{filtered=false;draw()};
+$('saved').onclick=()=>{filtered=true;draw()};
+$('close').onclick=()=>viewer.close();
+$('viewerStar').onclick=()=>toggle(active);
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+async function setCover(id){
+ if(busy)return;
+ busy=true;$('restore').disabled=true;if(viewer.open)sync();
+ try{
+  const r=await fetch('/life/cover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+  if(!r.ok||(await r.json()).id!==id)throw Error();
+  current=id;draw();
+  if(viewer.open&&active.id===id)$('notify').textContent='Cover '+id+' saved for the ten-minute film.';
+  try{localStorage.setItem('life-cover-changed',Date.now().toString())}catch{}
+ }catch{
+  $(viewer.open?'notify':'selection').textContent='Could not save. Check the local server and try again.';
+ }finally{busy=false;$('restore').disabled=false;if(viewer.open)sync()}
+}
+$('restore').onclick=()=>setCover('00');
+$('apply').onclick=()=>setCover(active.id);
+async function getSelection(){
+ const id=(await (await fetch('/life/cover',{cache:'no-store'})).json()).id;
+ if(!busy&&current!==id){current=id;draw();if(viewer.open)sync()}
+}
+draw();
+getSelection().catch(()=>{$('selection').textContent='Cover status unavailable'});
+window.addEventListener('pageshow',e=>{if(e.persisted)getSelection()});
+window.addEventListener('storage',e=>{if(e.key==='life-cover-changed')getSelection()});
+</script></body></html>

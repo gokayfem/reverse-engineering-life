@@ -1,0 +1,15 @@
+{
+  "name": "reverse-engineering-life",
+  "private": true,
+  "description": "Procedural film, micro life studies and Rain Rings cover",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "cover": "cd cover && node master.cjs && bash export.sh",
+    "render": "python3 render.py",
+    "short": "python3 short/render.py",
+    "studio": "python3 film/build.py",
+    "start": "python3 serve.py",
+    "test": "python3 verify.py"
+  },
+  "dependencies": { "playwright-core": "1.66.0" }
+}

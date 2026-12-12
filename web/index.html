@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reverse Engineering Life</title>
+  <link rel="stylesheet" href="/life/life.css">
+  <style>
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{color-scheme:dark;background:#101112;color:#eef0ed;margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1280px;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    h1{font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:-.045em}
+    button,select,.btn{color:inherit;font:inherit;background:#1a1c1e;border:1px solid #393c3e;border-radius:8px;padding:8px 12px;cursor:pointer}
+    button:disabled{cursor:default}
+    button.sel,button:enabled:hover,.btn:hover{background:#303334}
+    a{color:#cdf697;text-decoration:none}
+    p{line-height:1.55;color:#cbcfcf}
+    .lf-controls,.lf-feature,#lf-screen,#lf-playbar,#lf-bottom,#lf-screen+p{margin-inline:auto;max-width:100%!important}
+  </style>
+</head>
+<body>
+<header><h1>Reverse Engineering Life</h1><a href="#life/feature">gokaygokay</a></header>
+<section id="life" aria-label="Reverse Engineering Life"></section>
+<script src="/life/series.js"></script>
+<script>
+  function showStudy() {
+    const key = location.hash.slice(1) || 'life/feature';
+    const item = LifeSeries.items.find(i => i.key === key) || LifeSeries.items.find(i => i.feature);
+    document.querySelector('h1').textContent = item.title;
+    LifeSeries.mount(document.getElementById('life'), item, k => { location.hash = k });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', showStudy);
+  showStudy();
+</script>
+</body>
+</html>
