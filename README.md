@@ -62,3 +62,25 @@ The feature uses the approved library as it stood on 12 December 2026. Fourteen 
 The pond shader was approved after the first cut. [encode.sh](encode.sh) places [the lossless 1080p cover](cover/opening.png) over frames 0–11 of the feature. The original score timing and the remaining 14,388 frames stay on the same clock. To update the embedded image, use the new `cover/render-1920.png` as `cover/opening.png` and rebuild the first chapter. The [universal joint study](https://x.com/gokayfem/status/2131692150463271202) and the [micro life references](film/README.md) provide context for the film. All frames were rendered from code.
 
 See the [original study credits](credit.md), [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). The credits cover the wider GLSL library and some links refer to paths in [glsl-studies](https://github.com/gokayfem/glsl-studies).
+
+## Citation
+
+If you use this repository in your work, please cite it using the BibTeX below or the [citation metadata](CITATION.cff). Please also cite any third-party work you use.
+
+Repository maintained by [Gökay Aydoğan](https://www.researchgate.net/profile/Goekay-Aydogan-2) at [fal.ai](https://fal.ai) ([ORCID](https://orcid.org/0000-0002-2343-9433) · [gokay@fal.ai](mailto:gokay@fal.ai)).
+
+<details>
+<summary>📚 <i>BibTeX</i></summary>
+
+```bibtex
+@misc{aydogan2026reverseengineeringlife,
+  author       = {Gökay Aydoğan},
+  title        = {{Reverse Engineering Life}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/gokayfem/reverse-engineering-life}},
+  note         = {GitHub repository, fal.ai},
+  url          = {https://github.com/gokayfem/reverse-engineering-life}
+}
+```
+
+</details>
